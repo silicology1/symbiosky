@@ -1,0 +1,25 @@
+use anchor_lang::prelude::*;
+
+#[account]
+#[derive(InitSpace)]
+pub struct Proposal {
+    pub author: Pubkey,
+    #[max_len(32)]
+    pub evidence: String,
+    pub proposal_submit_time: i64,
+    pub proposal_stake: u64,
+    pub stake_released: bool,
+    pub final_score: Option<u64>,
+    pub score_updated_at: Option<i64>,
+    pub bump: u8,
+}
+
+#[account]
+#[derive(InitSpace)]
+pub struct AuthorState {
+    pub author: Pubkey,
+    pub proposal_id: u64,
+    pub latest_proposal_submit_time: Option<i64>,
+    pub final_score: Option<u64>,
+    pub score_updated_at: Option<i64>,
+}

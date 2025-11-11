@@ -1,0 +1,22 @@
+
+
+# Ignore all target folders anywhere in the project
+**/target/
+
+# Ignore all Cargo.lock files anywhere in the project
+**/Cargo.lock
+
+
+**/notes/
+
+**/dist/
+
+
+**/.anchor
+**/.DS_Store
+
+**/*.rs.bk
+**/node_modules
+**/test-ledger
+**/.yarn
+
