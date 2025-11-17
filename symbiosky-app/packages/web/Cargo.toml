@@ -18,6 +18,8 @@ qrcodegen = { workspace = true }
 percent-encoding = { workspace = true }
 fastrand = { workspace = true }
 partial-idl-parser = { workspace = true }
+wasm-bindgen = { workspace = true }
+web-sys = { workspace = true }
 
 [features]
 default = ["web"]

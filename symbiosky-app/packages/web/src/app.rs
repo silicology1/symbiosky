@@ -1,3 +1,4 @@
+use crate::document::eval;
 use std::collections::VecDeque;
 
 use dioxus::prelude::*;
@@ -37,6 +38,25 @@ pub(crate) static ACTIVE_CONNECTION: GlobalSignal<ConnectionInfo> =
 #[component]
 pub(crate) fn App() -> Element {
     let wallet_event_listener = WALLET_ADAPTER.read().events().clone();
+    let theme = use_signal(|| "light".to_string());
+
+    use_context_provider(|| theme);
+
+    // Update the HTML class via JS when theme changes
+    use_effect(move || {
+        let mode = theme.read().clone();
+        spawn(async move {
+            let js = format!(
+                "document.documentElement.classList.toggle('dark', {});",
+                if mode == "dark" { "true" } else { "false" }
+            );
+            eval(&js);
+        });
+    });
+
+    use_effect(|| {
+        eval("document.body.classList.add('bg-white', 'dark:bg-gray-900');");
+    });
 
     let clusters = vec![
         AdapterCluster::devnet(),
@@ -65,15 +85,37 @@ pub(crate) fn App() -> Element {
         document::Link { rel: "stylesheet", href: TAILWIND_CSS }
         document::Title {"Rust Wallet Adapter"}
 
-        div { class: "w-full flex min-h-screen font-[sans-serif] dark:bg-rich-black bg-white text-black dark:text-white",
+        div { class: "w-full flex min-h-screen font-[sans-serif] bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
 
             Notification {}
 
 
             div { class: "flex flex-col w-full min-h-full justify-between items-center",
                 Router::<Route> {}
+                ThemeToggleButton {}
                 Footer{}
             }
+        }
+    }
+}
+
+#[component]
+pub fn ThemeToggleButton() -> Element {
+    let mut theme = use_context::<Signal<String>>();
+
+    let toggle = move |_| {
+        theme.set(if theme() == "light" {
+            "dark".into()
+        } else {
+            "light".into()
+        });
+    };
+
+    rsx! {
+        button {
+            onclick: toggle,
+            class: "px-3 py-2 rounded-lg bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
+            if theme() == "light" { "🌙 Dark" } else { "☀️ Light" }
         }
     }
 }
@@ -123,7 +165,7 @@ fn Notification() -> Element {
                         key.take();
                     },
                     key: "{notification_info.key()}",
-                    class: "flex border dark:border-none items-center opacity-0 translate-y-4 animate-fade-in w-full max-w-xs p-2 space-x-2 text-gray-600 bg-white divide-x divide-gray-200 rounded-lg shadow-sm dark:text-gray-400 dark:divide-gray-700 dark:bg-gray-800",
+                    class: "flex border dark:border-none items-center opacity-0 translate-y-4 animate-fade-in w-full max-w-xs p-2 space-x-2  divide-x divide-gray-200 rounded-lg shadow-sm bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
                     div { class:"flex w-[30px]",
                         svg {
                             view_box: "0 0 24 24",
@@ -143,7 +185,7 @@ fn Notification() -> Element {
 
 #[derive(Clone, Debug, PartialEq, Routable)]
 #[rustfmt::skip]
-pub enum Route { 
+pub enum Route {
     #[layout(Header)]
         #[route("/")]
         Dashboard(),

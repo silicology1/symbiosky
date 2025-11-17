@@ -24,3 +24,10 @@ You can start your web app with the following command:
 ```bash
 dx serve
 ```
+
+```bash
+tailwindcss -i ./src/input.css -o ./assets/tailwind.css --watch
+```
+
+
+npx @tailwindcss/cli -i ./src/input.css -o ./assets/tailwind.css --watch

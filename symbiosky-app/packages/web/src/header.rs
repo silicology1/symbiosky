@@ -3,8 +3,8 @@ use dioxus::prelude::*;
 use crate::{
     trunk_cluster_name, utils::copied_address, views::ClusterNetState, ChangeWalletSvg, CloseSvg,
     ClustersSvg, CopySvg, DisconnectSvg, FetchReq, GradientWalletIcon, Loader, MenuSvg,
-    NotificationInfo, Route, WalletSvg, ACTIVE_CONNECTION, CLUSTER_NET_STATE, CLUSTER_STORAGE,
-    GLOBAL_MESSAGE, LOGO, WALLET_ADAPTER,
+    NotificationInfo, Route, ThemeToggleButton, WalletSvg, ACTIVE_CONNECTION, CLUSTER_NET_STATE,
+    CLUSTER_STORAGE, GLOBAL_MESSAGE, LOGO, WALLET_ADAPTER,
 };
 
 #[component]
@@ -23,8 +23,8 @@ pub fn Header() -> Element {
     }
 
     rsx! {
-        div { class:"flex flex-col w-full gap-4 justify-between items-center",
-            nav {class:"flex w-full justify-between items-center p-1 dark:shadow-lg shadow-sm border-b-[1px] dark:border-true-blue",
+        div { class:"flex flex-col w-full gap-4 justify-between items-center bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
+            nav {class:"flex w-full justify-between items-center p-1 shadow-sm border-b bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
                 div{class:"p-1 w-[25%] md:w-[15%]", img{src:LOGO, alt:"LOGO"} }
 
             div{class:"flex w-[75%] items-center justify-center hidden md:inline-flex",
@@ -35,8 +35,10 @@ pub fn Header() -> Element {
                     {NavItem(Route::Clusters, "Clusters")}
                     {NavItem(Route::Extras, "Extras")}
                     {NavClusterItem()}
+
                 }
                 NavWalletItem{show_modal, show_connecting, shortened_address:shortened_address.clone(), show_mobile_close_button}
+                ThemeToggleButton{}
             }
 
                 if !*show_mobile_close_button.read() {
@@ -49,7 +51,7 @@ pub fn Header() -> Element {
                         }
                     }
                 }else {
-                    div{class:"flex flex-col w-full z-40 absolute bg-black bg-opacity-50 inset-0 h-full p-15 inline-flex md:hidden justify-center items-center",
+                    div{class:"flex flex-col w-full z-40 absolute bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 inset-0 h-full p-15 inline-flex md:hidden justify-center items-center",
                         div{class:"flex flex-col w-[80%] h-auto bg-rich-black m-2 p-2 inline-flex md:hidden justify-center items-center",
                             div{class:"flex w-[80%] flex-col md:lg:flex-row items-end justify-end",
                                 span{
@@ -58,7 +60,7 @@ pub fn Header() -> Element {
                                 }
                             }
 
-                            div {class:"flex flex-col md:lg:flex-row items-center justify-center w-full",
+                            div {class:"flex flex-col md:lg:flex-row items-center justify-center w-full ",
                                 div{ class:"flex flex-col md:lg:flex-row  items-center justify-center w-full md:w-[80%] mx-2",
                                     {NavItem(Route::Dashboard, "Home")}
                                     {NavItem(Route::Accounts, "Accounts")}
@@ -86,11 +88,11 @@ pub fn Header() -> Element {
 pub fn ConnectWalletModalModal(show_modal: Signal<bool>, show_connecting: Signal<bool>) -> Element {
     if *show_modal.read() {
         rsx! {
-            div{class:"flex flex-col w-full h-full bg-[#1a1a1a88] absolute items-center justify-center z-50",
+            div{class:"flex flex-col w-full h-full bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 absolute items-center justify-center z-50",
 
                 div { class: "flex relative w-full max-w-[90%] lg:max-w-[40%] md:max-w-[55%] max-h-full",
                     if !WALLET_ADAPTER.read().wallets().is_empty() {
-                        div { class: "relative bg-white rounded-lg shadow-lg dark:bg-rich-black items-center justify-between flex flex-col w-full h-full min-h-[40vh]",
+                        div { class: "relative bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-lg shadow-lg dark:bg-rich-black items-center justify-between flex flex-col w-full h-full min-h-[40vh]",
                             div { class: "flex items-center justify-center p-4 md:p-5 rounded-t w-full dark:border-gray-600 border-gray-200",
                                 div {
                                     class:"flex w-5/6 items-center justify-center",
@@ -126,7 +128,7 @@ pub fn ConnectWalletModalModal(show_modal: Signal<bool>, show_connecting: Signal
                                                 show_connecting.set(false);
                                             });
                                         },
-                                        class: "flex justify-center cursor-pointer w-full text-lg hover:bg-true-blue  text-true-blue hover:text-white dark:text-white px-4 py-2",
+                                        class: "flex justify-center cursor-pointer  bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 w-full text-lg  px-4 py-2",
                                         div{class:"max-w-[80%] flex justify-between w-full",
                                             div {class:"flex items-center",
                                                 if let Some(icon) = wallet.icon() {
@@ -175,7 +177,7 @@ pub fn ConnectWalletModalModal(show_modal: Signal<bool>, show_connecting: Signal
 
 fn NavItem(route: fn() -> Route, text: &str) -> Element {
     rsx! {
-        Link {class:"w-full md:w-[10%] hover:bg-transparent dark:text-blue-yonder dark:hover:text-white text-true-blue hover:text-black rounded-lg text-center p-1", to: route(), {text}}
+        Link {class:"w-full md:w-[10%] rounded-lg text-center p-1", to: route(), {text}}
     }
 }
 
@@ -191,7 +193,7 @@ fn NavClusterItem() -> Element {
 
                     GLOBAL_MESSAGE.write().push_back(NotificationInfo::new(cluster_identifier));
                 },
-                class:"flex text-sm hover:bg-true-yonder bg-true-blue text-white rounded-full md:py-1 md:px-4 appearance-none text-center cursor-pointer",
+                class:"flex text-sm bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-full md:py-1 md:px-4 appearance-none text-center cursor-pointer",
                 for adapter_cluster in CLUSTER_STORAGE.read().get_clusters() {
 
                     option {
@@ -219,7 +221,7 @@ fn NavWalletItem(
             rsx! { ActiveAccountDropDown{show_modal, shortened_address, address, show_mobile_close_button} }
         } else {
             rsx! {
-                div {class:"flex w-full items-center justify-center",
+                div {class:"flex w-full items-center justify-center bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
                 button {class:"flex w-full text-sm",
                     onclick:move|_|{
                         show_modal.set(true);
