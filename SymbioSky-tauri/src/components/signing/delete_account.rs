@@ -26,7 +26,7 @@ pub fn DeleteAccount() -> impl IntoView {
                 <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Delete Account</h2>
 
                 {move || {
-                    let accounts = account_store().accounts;
+                    let accounts = account_store.get().accounts;
                     if accounts.is_empty() {
 
                         view! { <p class="text-gray-700 dark:text-gray-300">No accounts found.</p> }

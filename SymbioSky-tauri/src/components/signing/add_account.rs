@@ -5,8 +5,8 @@ use leptos::ev::SubmitEvent;
 use leptos::prelude::*;
 use leptos_use::storage::use_local_storage;
 use magic_crypt::{new_magic_crypt, MagicCryptTrait};
-use subxt_core::utils::AccountId32;
-use subxt_signer::{bip39::Mnemonic, sr25519::Keypair};
+use solana_sdk::signature::Signer;
+use solana_sdk::signer::keypair::keypair_from_seed_phrase_and_passphrase;
 
 #[component]
 pub fn AddAccount() -> impl IntoView {
@@ -18,20 +18,21 @@ pub fn AddAccount() -> impl IntoView {
     let (confirm_password, set_confirm_password) = signal(String::from(""));
     let (form_submission, set_form_submission) = signal(true);
     let (error_message, set_error_message) = signal(String::from(""));
-    let is_valid = move || password().as_str() == confirm_password().as_str();
+    let is_valid = move || password.get().as_str() == confirm_password.get().as_str();
 
     let submit_click = move |e: SubmitEvent| {
         e.prevent_default();
-        let mnemonic = Mnemonic::parse(seed()).unwrap();
-        let keypair = Keypair::from_phrase(&mnemonic, None).unwrap();
-        let account_address = keypair.public_key().to_account_id();
+        // let mnemonic = Mnemonic::parse(seed.get()).unwrap();
+
+        let keypair = keypair_from_seed_phrase_and_passphrase(&seed.get(), &"").unwrap();
+        let account_address = keypair.pubkey();
         let account_string = format!("{}", account_address);
         gloo::console::log!(account_string.clone());
 
-        let mc = new_magic_crypt!(password(), 256);
-        let base64 = mc.encrypt_str_to_base64(seed());
+        let mc = new_magic_crypt!(password.get(), 256);
+        let base64 = mc.encrypt_str_to_base64(seed.get());
         if !is_valid() {
-            set_error_message("Passwords do not match.".to_string());
+            set_error_message.set("Passwords do not match.".to_string());
         } else {
             let account_exists = account_store.with(|store| {
                 store
@@ -41,18 +42,18 @@ pub fn AddAccount() -> impl IntoView {
             });
 
             if account_exists {
-                set_error_message("This account already exists.".to_string());
+                set_error_message.set("This account already exists.".to_string());
             } else {
                 let new_account = Account {
                     hash: base64,
                     account_address: account_string.clone(),
-                    name: name().clone(),
+                    name: name.get().clone(),
                 };
 
                 set_account_store.update(move |store| {
                     store.accounts.push(new_account);
                 });
-                set_form_submission(false);
+                set_form_submission.set(false);
             }
         }
     };
@@ -61,7 +62,7 @@ pub fn AddAccount() -> impl IntoView {
         <>
             <Nav />
             {move || {
-                if form_submission() {
+                if form_submission.get() {
                     view! {
                         <>
                             <div>
@@ -83,10 +84,10 @@ pub fn AddAccount() -> impl IntoView {
                                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                             placeholder="Enter the seed"
                                             required
-                                            prop:value=move || seed()
+                                            prop:value=move || seed.get()
                                             on:input=move |e| {
-                                                set_seed(event_target_value(&e));
-                                                set_error_message(String::new());
+                                                set_seed.set(event_target_value(&e));
+                                                set_error_message.set(String::new());
                                             }
                                         />
                                     </div>
@@ -104,9 +105,9 @@ pub fn AddAccount() -> impl IntoView {
                                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                             placeholder="Enter a Name"
                                             required
-                                            prop:value=move || name()
+                                            prop:value=move || name.get()
                                             on:input=move |e| {
-                                                set_name(event_target_value(&e));
+                                                set_name.set(event_target_value(&e));
                                             }
                                         />
                                     </div>
@@ -122,8 +123,8 @@ pub fn AddAccount() -> impl IntoView {
                                             id="password"
                                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                             required
-                                            prop:value=move || password()
-                                            on:input=move |e| set_password(event_target_value(&e))
+                                            prop:value=move || password.get()
+                                            on:input=move |e| set_password.set(event_target_value(&e))
                                         />
                                     </div>
                                     <div class="mb-5">
@@ -138,15 +139,15 @@ pub fn AddAccount() -> impl IntoView {
                                             id="confirm-password"
                                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                             required
-                                            prop:value=move || confirm_password()
-                                            on:input=move |e| set_confirm_password(
+                                            prop:value=move || confirm_password.get()
+                                            on:input=move |e| set_confirm_password.set(
                                                 event_target_value(&e),
                                             )
                                         />
 
                                     </div>
                                     {move || {
-                                        if !error_message().is_empty() {
+                                        if !error_message.get().is_empty() {
                                             view! {
                                                 <>
                                                     <div
@@ -167,7 +168,7 @@ pub fn AddAccount() -> impl IntoView {
                                                             ></path>
                                                         </svg>
                                                         <span class="text-gray-900 dark:text-white">
-                                                            {error_message()}
+                                                            {error_message.get()}
                                                         </span>
                                                     </div>
                                                     <br />

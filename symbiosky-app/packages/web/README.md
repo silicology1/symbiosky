@@ -26,8 +26,5 @@ dx serve
 ```
 
 ```bash
-tailwindcss -i ./src/input.css -o ./assets/tailwind.css --watch
+tailwindcss -i ./input.css -o ./assets/tailwind.css --watch
 ```
-
-
-npx @tailwindcss/cli -i ./src/input.css -o ./assets/tailwind.css --watch

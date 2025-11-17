@@ -38,7 +38,7 @@ pub fn SignTx() -> Element {
 
         div { class:"flex items-center justify-center",
                 button{
-                    class: "bg-true-blue  hover:bg-cobalt-blue mt-5 text-sm text-white px-5 py-2 rounded-full",
+                    class: "text-blue-700 hover:text-white hover:bg-blue-700 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 mt-5 text-sm  px-5 py-2 rounded-full",
                     onclick: move |_| {
                         let program_id = program_id.clone();
                         spawn(async move {

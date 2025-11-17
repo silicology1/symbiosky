@@ -115,12 +115,19 @@ pub fn CreateAccount() -> impl IntoView {
                                                 <button
                                                     on:click={
                                                         let copy = copy.clone();
-                                                        move |_| copy(&seed_phrase().unwrap())
+                                                                let seed_phrase = seed_phrase.clone(); // clone the ReadSignal handle
+                                                                move |_| {
+
+                                                                    if let Some(phrase) = seed_phrase.get() {
+
+                                                                        copy(&phrase);
+                                                                    }
+                                                                }
                                                     }
                                                     class="whitespace-nowrap self-end bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded transition"
                                                 >
                                                     <Show
-                                                        when=copied
+                                                    when=move || copied.get()
                                                         fallback=|| {
                                                             view! { <Icon icon=icondata::AiCopyOutlined /> }
                                                         }

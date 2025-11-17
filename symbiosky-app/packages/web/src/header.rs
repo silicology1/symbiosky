@@ -242,7 +242,7 @@ fn NavWalletItem(
                     span{class:"flex mr-5", {Loader()}}
                 }
             } else {
-                div{class:"flex hover:bg-true-yonder bg-true-blue text-white rounded-full py-1 px-4 appearance-none text-center cursor-pointer",
+                div{class:"flex bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-full py-1 px-4 appearance-none text-center cursor-pointer",
                     {compute_wallet()}
                 }
             }
@@ -315,7 +315,7 @@ pub fn ActiveAccountDropDown(
             }
 
             if *show_dropdown.read() {
-                ul {class:"w-full min-w-[130px] text-white flex flex-col absolute z-1 text-md mt-2 bg-true-blue rounded-lg shadow-xl list-none",
+                ul {class:"w-full min-w-[130px] bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 flex flex-col absolute z-1 text-md mt-2  rounded-lg shadow-xl list-none",
                     {DropdownItem("Copy Address", CopySvg(), show_dropdown, copy_callback)}
                     {DropdownItem("Change Wallet", ChangeWalletSvg(), show_dropdown, change_wallet_callback)}
                     {DropdownItem("Disconnect", DisconnectSvg(), show_dropdown, disconnect_callback)}

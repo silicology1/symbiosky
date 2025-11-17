@@ -8,8 +8,6 @@ use leptos_use::storage::use_local_storage;
 use magic_crypt::{new_magic_crypt, MagicCryptTrait};
 use reactive_stores::Store;
 use serde::{Deserialize, Serialize};
-use subxt_core::utils::AccountId32;
-use subxt_signer::{bip39::Mnemonic, sr25519::Keypair};
 use thiserror::Error;
 
 #[derive(Error, Debug, Clone, Deserialize, Serialize)]
@@ -42,10 +40,10 @@ pub fn SetPhraseFromPass() -> impl IntoView {
         } else {
             Ok(password_string)
         };
-        set_password(result);
+        set_password.set(result);
     };
     let handle_select_account = move |hash: String, address: String| {
-        let mc = new_magic_crypt!(password().unwrap(), 256);
+        let mc = new_magic_crypt!(password.get().unwrap(), 256);
         match mc.decrypt_base64_to_string(&hash) {
             Ok(seed) => {
                 *account.write() = address;
@@ -54,7 +52,7 @@ pub fn SetPhraseFromPass() -> impl IntoView {
             }
             Err(e) => {
                 gloo::console::error!("Failed to decrypt seed:", e.to_string());
-                set_error("Failed to decrypt seed".to_string());
+                set_error.set("Failed to decrypt seed".to_string());
             }
         }
     };
@@ -76,10 +74,10 @@ pub fn SetPhraseFromPass() -> impl IntoView {
                                 id="password"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                 required
-                                prop:value=move || password().clone().unwrap_or_default()
+                                prop:value=move || password.get().clone().unwrap_or_default()
                                 on:input=move |e| {
                                     set_password_input(e);
-                                    set_error(String::new());
+                                    set_error.set(String::new());
                                 }
                             />
                         </div>
@@ -87,13 +85,13 @@ pub fn SetPhraseFromPass() -> impl IntoView {
                     <div>
 
                         {move || {
-                            if !error().is_empty() {
+                            if !error.get().is_empty() {
                                 view! {
                                     <div
                                         role="alert"
                                         class="flex  p-4 items-center gap-3 border-l-4 border-yellow-500 bg-yellow-100 text-yellow-800 rounded-xl shadow-md dark:bg-yellow-900 dark:text-yellow-200"
                                     >
-                                        {error()}
+                                        {error.get()}
                                     </div>
                                 }
                                     .into_view()
@@ -105,7 +103,7 @@ pub fn SetPhraseFromPass() -> impl IntoView {
                     </div>
 
                     {move || {
-                        if let Ok(ref pwd) = password() {
+                        if let Ok(ref pwd) = password.get() {
                             if !pwd.is_empty() {
                                 view! {
                                     <div class="mt-6 max-w-4xl mx-auto">
