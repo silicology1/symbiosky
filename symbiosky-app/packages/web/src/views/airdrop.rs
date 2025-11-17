@@ -83,7 +83,7 @@ pub fn Airdrop(show_airdrop_modal: Signal<bool>) -> Element {
                                     });
                                 },
                                 class:if *loading.read() {"bg-rich-black"}else{"bg-true-blue hover:bg-cobalt-blue"},
-                                class:"flex text-sm  text-white px-4 py-2 items-center justify-center rounded-full",
+                                class:"flex text-sm  text-black dark:text-white px-4 py-2 items-center justify-center rounded-full",
                                 if *loading.read() {
                                     {Loader()} "Requesting Airdrop..."
                                 }else {

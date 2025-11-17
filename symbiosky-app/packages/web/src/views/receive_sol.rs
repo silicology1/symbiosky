@@ -53,7 +53,7 @@ pub fn ReceiveSol(show_receive_modal: Signal<bool>) -> Element {
                     }
                     div { class: "overflow-y-scroll w-full mb-5 items-center justify-center flex flex-col",
                         div { class: "flex w-full items-center justify-center text-2xl", span{class:"w-[30px] mr-2",{ReceiveSvg()}} "Receive SOL" }
-                        div{class:"mb-2 mt-5 rounded-full bg-true-blue hover:bg-cobalt-blue cursor-pointer",
+                        div{class:"mb-2 mt-5 rounded-full text-black dark:text-white cursor-pointer",
                             onclick:move|_| {
                                 let address_inner = address_inner.clone();
 
@@ -65,7 +65,7 @@ pub fn ReceiveSol(show_receive_modal: Signal<bool>) -> Element {
                                     }
                                 });
                             },
-                            div { class:"flex justify-left items-center px-2 py-1 text-white rounded-full ",
+                            div { class:"flex justify-left items-center px-2 py-1 text-black dark:text-white rounded-full ",
                                 span {class:"flex p-2 w-[30px]", {CopySvg()} }
                                 span { {shortened_address} }
                             }

@@ -132,19 +132,19 @@ fn ClusterSuccess(
                     if !check_balance() {
                         button {
                             onclick:move|_|{show_send_modal.set(true)},
-                            class:"flex bg-true-blue items-center justify-center text-sm text-white px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
+                            class:"flex text-blue-700 hover:text-white hover:bg-blue-700 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 items-center justify-center text-sm  px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
                             span{class:"w-[25px] flex mr-1", {SendSvg()}} "Send"
                         }
                     }
                     button {
                         onclick:move|_|{show_receive_modal.set(true)},
-                        class:"flex bg-true-blue items-center justify-center text-sm text-white px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
+                        class:"flex text-blue-700 hover:text-white hover:bg-blue-700 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 items-center justify-center text-sm  px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
                         span{class:"w-[25px] flex mr-1", {ReceiveSvg()}} "Receive"
                     }
                     if CLUSTER_STORAGE.read().active_cluster().cluster() != Cluster::MainNet{
                         button {
                             onclick:move|_|{show_airdrop_modal.set(true)},
-                            class:"flex bg-true-blue items-center justify-center text-sm text-white px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
+                            class:"flex text-blue-700 hover:text-white hover:bg-blue-700 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 items-center justify-center text-sm  px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
                             span{class:"w-[25px] flex mr-1", {AirdropSvg()}} "Airdrop"
                         }
                     }
@@ -159,8 +159,8 @@ fn ClusterSuccess(
 
                         },
                         disabled:*refreshing.read(),
-                        class:if *refreshing.read(){"dark:bg-rich-black bg-white"} else {"bg-true-blue hover:bg-cobalt-blue"},
-                        class:"flex items-center text-sm text-white px-5 py-2 mt-5 rounded-full",
+                        class:if *refreshing.read(){"text-blue-700 hover:text-white hover:bg-blue-700 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"} else {"text-blue-700 hover:text-white hover:bg-blue-700 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"},
+                        class:"flex items-center text-sm px-5 py-2 mt-5 rounded-full",
                         span{class:"w-[25px] flex mr-1", {WalletSvg()}} if *refreshing.read() {
                             {Loader()}
                         }else {"Refresh"}
@@ -193,7 +193,7 @@ fn ClusterSuccess(
                 }
             }
             div { class:"flex flex-col flex-wrap w-full mt-5 text-2xl items-center justify-center",
-                div{class:"flex mb-5 items-center text-true-blue dark:text-white justify-center",
+                div{class:"flex mb-5 items-center text-black dark:text-white justify-center",
                     span{class:"w-[30px] mr-1", {SignatureSvg()}}
                     if LOADING.read().is_none() {
                         if ACCOUNT_STATE.read().transactions_is_empty(){

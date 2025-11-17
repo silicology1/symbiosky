@@ -69,6 +69,7 @@ pub fn Header() -> Element {
                                     {NavClusterItem()}
                                 }
                                 NavWalletItem{show_modal, show_connecting, shortened_address, show_mobile_close_button}
+                                ThemeToggleButton{}
                             }
                         }
                     }
@@ -145,7 +146,7 @@ pub fn ConnectWalletModalModal(show_modal: Signal<bool>, show_connecting: Signal
                             }
                         }
                     }else {
-                        div { class: "relative bg-white rounded-lg shadow-lg dark:bg-rich-black items-center justify-start p-2 flex flex-col w-full h-full min-h-[40vh]",
+                        div { class: "relative bg-white rounded-lg shadow-lg dark:bg-black items-center justify-start p-2 flex flex-col w-full h-full min-h-[40vh]",
                                 div { class:"flex w-full mr-5",
                                     button {
                                         onclick:move|_|{
@@ -222,7 +223,7 @@ fn NavWalletItem(
         } else {
             rsx! {
                 div {class:"flex w-full items-center justify-center bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
-                button {class:"flex w-full text-sm",
+                button {class:"flex text-sm",
                     onclick:move|_|{
                         show_modal.set(true);
                         show_mobile_close_button.set(false);
@@ -235,11 +236,11 @@ fn NavWalletItem(
     };
 
     rsx! {
-        div { class:"w-full md:w-[25%] flex mt-5 md:mt-0 ml-2 text-white py-1 px-4 appearance-none items-center justify-center cursor-pointer",
+        div { class:"w-full md:w-[25%] flex mt-5 md:mt-0 ml-2 text-black dark:text-white py-1 px-4 appearance-none items-center justify-center cursor-pointer",
             if *show_connecting.read() {
-                div {class:"py-1 px-4 flex items-center justify-center hover:bg-true-yonder bg-true-blue rounded-full",
-                    span{class:"flex w-[20px] mr-5", {WalletSvg()}}
-                    span{class:"flex mr-5", {Loader()}}
+                div {class:"py-1 px-4 flex items-center justify-center bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-full",
+                    span{class:"flex w-[20px] mr-5 ", {WalletSvg()}}
+                    span{class:"flex w-[20px] mr-5", {Loader()}}
                 }
             } else {
                 div{class:"flex bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-full py-1 px-4 appearance-none text-center cursor-pointer",
