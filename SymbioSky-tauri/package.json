@@ -1,0 +1,16 @@
+{
+  "name": "symbiosky",
+  "version": "1.0.0",
+  "description": "symbiosky js api",
+  "main": "package.js",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "esbuild": "node esbuild.js"
+  },
+  "dependencies": {
+    "@atproto/api": "^0.18.0",
+    "esbuild": "^0.27.0",
+    "esbuild-plugin-polyfill-node": "^0.3.0"
+  }
+}
