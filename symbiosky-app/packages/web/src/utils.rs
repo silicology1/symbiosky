@@ -45,7 +45,16 @@ pub fn adapter_query_string() -> String {
 }
 
 pub(crate) fn link_target_blank(href: &str, text: &str) -> Element {
-    rsx! {a {class:"underline", href, target:"_blank", rel:"noopener noreferrer", {text}"⇗"}}
+    rsx! {
+        a {
+            class: "underline",
+            href,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            {text}
+            "⇗"
+        }
+    }
 }
 
 pub async fn copied_address(address: &str) -> WalletResult<()> {
@@ -91,10 +100,7 @@ fn qr_to_svg(qr: &QrCode, border: i32) -> Element {
         svg {
             view_box: "0 0 {dimension} {dimension}",
             xmlns: "http://www.w3.org/2000/svg",
-            path {
-                d: path_d,
-                stroke_width: "1.32",
-            }
+            path { d: path_d, stroke_width: "1.32" }
         }
     }
 }

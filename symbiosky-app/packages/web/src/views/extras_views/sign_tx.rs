@@ -27,17 +27,19 @@ pub fn SignTx() -> Element {
         .into_owned();
 
     rsx! {
-        div { class:"flex dark:bg-[#160231] bg-white flex-col w-[300px] p-5 rounded-lg dark:shadow-2xl shadow-sm border dark:border-none",
-            div {class:"w-full flex flex-col items-center text-center text-true-blue justify-center mb-10",
-                div{class:"w-[80px] flex flex-col", {SignTxSvg()}}
-                div{class:"w-full text-sm", "Sign Transaction"}
+        div { class: "flex dark:bg-[#160231] bg-white flex-col w-[300px] p-5 rounded-lg dark:shadow-2xl shadow-sm border dark:border-none",
+            div { class: "w-full flex flex-col items-center text-center text-true-blue justify-center mb-10",
+                div { class: "w-[80px] flex flex-col", {SignTxSvg()} }
+                div { class: "w-full text-sm", "Sign Transaction" }
             }
-            div { class:"text-lg text-center",
-            " Greetings from " {short} " program!"
+            div { class: "text-lg text-center",
+                " Greetings from "
+                {short}
+                " program!"
             }
 
-        div { class:"flex items-center justify-center",
-                button{
+            div { class: "flex items-center justify-center",
+                button {
                     class: "text-blue-700 hover:text-white hover:bg-blue-700 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 mt-5 text-sm  px-5 py-2 rounded-full",
                     onclick: move |_| {
                         let program_id = program_id.clone();
@@ -54,31 +56,51 @@ pub fn SignTx() -> Element {
 
                             match get_blockhash().await {
                                 Err(error) => {
-                                    GLOBAL_MESSAGE.write().push_back(NotificationInfo::error(format!("Unable to get the blockhash. This transactions is likely to fail. Error: {error:?}!")));
-                                },
+                                    GLOBAL_MESSAGE
+
+                                        .write()
+                                        .push_back(
+                                            NotificationInfo::error(
+                                                format!(
+                                                    "Unable to get the blockhash. This transactions is likely to fail. Error: {error:?}!",
+                                                ),
+                                            ),
+                                        );
+                                }
                                 Ok(blockhash) => {
                                     let mut tx = Transaction::new_with_payer(&[ix], Some(&pubkey));
                                     tx.message.recent_blockhash = blockhash;
                                     let tx_bytes = bincode::serialize(&tx).unwrap();
                                     let cluster = CLUSTER_STORAGE.read().active_cluster().cluster();
-
-                                    match WALLET_ADAPTER.read().sign_transaction(&tx_bytes, Some(cluster)).await{
-                                        Err(error) => GLOBAL_MESSAGE.write().push_back(
-                                                NotificationInfo::error(
-                                                    format!("SIGN MESSAGE ERROR: {error:?}")
-                                                )
-                                            ),
-                                        Ok(output) => {
-                                            if let Err(error) = bincode::deserialize::<Transaction>(&output[0]){
-                                                GLOBAL_MESSAGE.write().push_back(
+                                    match WALLET_ADAPTER
+                                        .read()
+                                        .sign_transaction(&tx_bytes, Some(cluster))
+                                        .await
+                                    {
+                                        Err(error) => {
+                                            GLOBAL_MESSAGE
+                                                .write()
+                                                .push_back(
                                                     NotificationInfo::error(
-                                                        format!("SIGN TX ERROR: {error:?}")
-                                                    )
-                                                );
-                                            }else {
-                                                GLOBAL_MESSAGE.write().push_back(
-                                                    NotificationInfo::new("Sign Transaction Successful")
-                                                );
+                                                        format!("SIGN MESSAGE ERROR: {error:?}"),
+                                                    ),
+                                                )
+                                        }
+                                        Ok(output) => {
+                                            if let Err(error) = bincode::deserialize::<
+                                                Transaction,
+                                            >(&output[0]) {
+                                                GLOBAL_MESSAGE
+                                                    .write()
+                                                    .push_back(
+                                                        NotificationInfo::error(format!("SIGN TX ERROR: {error:?}")),
+                                                    );
+                                            } else {
+                                                GLOBAL_MESSAGE
+                                                    .write()
+                                                    .push_back(
+                                                        NotificationInfo::new("Sign Transaction Successful"),
+                                                    );
                                             }
                                         }
                                     }

@@ -5,6 +5,7 @@ use dioxus::prelude::*;
 use gloo_timers::callback::Timeout;
 use wallet_adapter::{ConnectionInfo, WalletAdapter};
 
+use crate::views::app_views::initialize_config::initialize_config_transaction::InitializeConfigTransaction;
 use crate::{
     views::{AccountState, ClusterNetState},
     Accounts, AdapterCluster, ClusterStore, Clusters, Dashboard, Extras, Footer, Header,
@@ -83,7 +84,7 @@ pub(crate) fn App() -> Element {
     rsx! {
         document::Link { rel: "icon", href: FAVICON }
         document::Link { rel: "stylesheet", href: TAILWIND_CSS }
-        document::Title {"Rust Wallet Adapter"}
+        document::Title { "Rust Wallet Adapter" }
 
         div { class: "w-full flex min-h-screen font-[sans-serif] bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
 
@@ -93,7 +94,7 @@ pub(crate) fn App() -> Element {
             div { class: "flex flex-col w-full min-h-full justify-between items-center",
                 Router::<Route> {}
                 ThemeToggleButton {}
-                Footer{}
+                Footer {}
             }
         }
     }
@@ -115,7 +116,11 @@ pub fn ThemeToggleButton() -> Element {
         button {
             onclick: toggle,
             class: "px-3 py-2 rounded-lg bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
-            if theme() == "light" { "🌙 Dark" } else { "☀️ Light" }
+            if theme() == "light" {
+                "🌙 Dark"
+            } else {
+                "☀️ Light"
+            }
         }
     }
 }
@@ -151,32 +156,34 @@ fn Notification() -> Element {
     let mut key = Some(0u32);
 
     rsx! {
-        div {
-            class: "cursor-pointer fixed z-1000 top-4 right-4 flex flex-col space-y-2 min-w-[300px] shadow-lg",
+        div { id:"notification", class: "cursor-pointer fixed z-1000 top-4 right-4 flex flex-col space-y-2 min-w-[300px] shadow-lg dark:border-gray-700
+               text-gray-800 dark:text-gray-100
+               bg-gray-50 dark:bg-gray-800",
             for notification_info in GLOBAL_MESSAGE.read().clone().iter() {
-                {key.replace(notification_info.key());}
+                {
+                    info!("Notification: {}", notification_info.message());
+                }
+                {
+                    key.replace(notification_info.key());
+                }
+
                 {timer_callback(notification_info.secs(), notification_info.key())}
 
                 div {
-                    onclick:move|_|{
+                    onclick: move |_| {
                         if let Some(key_inner) = key {
                             message_index(key_inner).map(|index| GLOBAL_MESSAGE.write().remove(index));
                         }
                         key.take();
                     },
                     key: "{notification_info.key()}",
-                    class: "flex border dark:border-none items-center opacity-0 translate-y-4 animate-fade-in w-full max-w-xs p-2 space-x-2  divide-x divide-gray-200 rounded-lg shadow-sm bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
-                    div { class:"flex w-[30px]",
-                        svg {
-                            view_box: "0 0 24 24",
-                            xmlns: "http://www.w3.org/2000/svg",
-                            path {
-                                d: "m10 20h4a2 2 0 0 1 -4 0zm8-4v-6a6 6 0 0 0 -5-5.91v-1.09a1 1 0 0 0 -2 0v1.09a6 6 0 0 0 -5 5.91v6l-2 2h16z",
-                                fill: "#0060df",
-                            }
-                        }
-                    }
+                    class: "flex border border-gray-300 dark:border-gray-700
+                            text-gray-900 dark:text-gray-50
+                            w-full max-w-xs p-3 space-x-2
+                            rounded-lg shadow-xl",
+
                     div { class: "ps-4 text-sm font-normal", "{notification_info.message()}" }
+
                 }
             }
         }
@@ -195,6 +202,8 @@ pub enum Route {
         Clusters(),
         #[route("/extras")]
         Extras(),
+        #[route("/initialize-config")]
+        InitializeConfigTransaction(),
     #[end_layout]
     #[route("/:..route")]
     PageNotFound { route: Vec<String> },

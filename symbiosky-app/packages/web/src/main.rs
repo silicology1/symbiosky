@@ -1,7 +1,10 @@
 #![allow(non_snake_case)]
 
 use dioxus::prelude::*;
+use dioxus_logger::tracing::{info, Level};
 use partial_idl_parser::{get_idl, idl_custom_path};
+
+pub mod common;
 
 mod views;
 use views::*;
@@ -35,5 +38,6 @@ pub(crate) const IDL_RAW_DATA: &str = idl_custom_path!(concat!(
 ));
 
 fn main() {
+    dioxus_logger::init(Level::INFO).expect("logger failed to init");
     launch(App);
 }

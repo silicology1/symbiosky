@@ -52,47 +52,58 @@ pub fn SignInWithSolana() -> Element {
     };
 
     rsx! {
-        div { class:"flex dark:bg-[#160231] bg-white flex-col w-[300px] p-5 rounded-lg dark:shadow-2xl shadow-sm border dark:border-none",
-            div { class:"flex w-full flex-col",
-                div{class:"flex w-full text-true-blue items-center justify-center text-6xl",
-                    span{class:"flex w-[40px]",{SiwsSvg()}}
+        div { class: "flex dark:bg-[#160231] bg-white flex-col w-[300px] p-5 rounded-lg dark:shadow-2xl shadow-sm border dark:border-none",
+            div { class: "flex w-full flex-col",
+                div { class: "flex w-full text-true-blue items-center justify-center text-6xl",
+                    span { class: "flex w-[40px]", {SiwsSvg()} }
                     "SIWS"
                 }
-                div{class:"flex text-true-blue w-full justify-center text-sm", "Sign In With Solana"}
-                div{class:"flex mt-5 flex-col w-full justify-center text-lg",
-                    div{class:"flex w-full text-lg", span{class:"flex w-[20px] mr-2", {MintSvg()}} "Community: " {community}}
-                    div{class:"flex w-full text-lg", span{class:"flex w-[20px] mr-2", {UserSvg()}} "User ID: " {user_id} }
-                    div{class:"flex  text-lg mt-5 text-true-blue dark:text-blue-yonder  w-full",
-                       if solana_signin {
-                            div{class:"flex items-center w-full",
-                                span{class:"flex w-[25px]", {TimestampSvg()}}
+                div { class: "flex text-true-blue w-full justify-center text-sm", "Sign In With Solana" }
+                div { class: "flex mt-5 flex-col w-full justify-center text-lg",
+                    div { class: "flex w-full text-lg",
+                        span { class: "flex w-[20px] mr-2", {MintSvg()} }
+                        "Community: "
+                        {community}
+                    }
+                    div { class: "flex w-full text-lg",
+                        span { class: "flex w-[20px] mr-2", {UserSvg()} }
+                        "User ID: "
+                        {user_id}
+                    }
+                    div { class: "flex  text-lg mt-5 text-true-blue dark:text-blue-yonder  w-full",
+                        if solana_signin {
+                            div { class: "flex items-center w-full",
+                                span { class: "flex w-[25px]", {TimestampSvg()} }
                                 {truncate_nonce(&nonce)}
                             }
-                       }else {
-                            span {class:"flex text-sm w-[20px] mr-1", {ErrorSvg()}  }
+                        } else {
+                            span { class: "flex text-sm w-[20px] mr-1", {ErrorSvg()} }
                             "WALLET DOES NOT SUPPORT SIWS"
-                       }
+                        }
                     }
 
                     if solana_signin {
-                        div {class:"flex w-full justify-center items-center",
+                        div { class: "flex w-full justify-center items-center",
                             button {
-                                onclick:move|_|{
-                                        let signin_input = signin_input.clone();
-                                        spawn(async move {
-                                            if let Err(error) = WALLET_ADAPTER.read().sign_in(&signin_input, public_key)
-                                            .await{
-                                                GLOBAL_MESSAGE.write().push_back(
-                                                        NotificationInfo::error(
-                                                            format!("SIWS ERROR: {error:?}")
-                                                        )
-                                                    );
-                                            }else {
-                                                GLOBAL_MESSAGE.write().push_back(
-                                                        NotificationInfo::new("SIWS Successful")
-                                                    );
-                                            }
-                                        });
+                                onclick: move |_| {
+                                    let signin_input = signin_input.clone();
+                                    spawn(async move {
+                                        if let Err(error) = WALLET_ADAPTER
+                                            .read()
+                                            .sign_in(&signin_input, public_key)
+                                            .await
+                                        {
+                                            GLOBAL_MESSAGE
+                                                .write()
+                                                .push_back(
+                                                    NotificationInfo::error(format!("SIWS ERROR: {error:?}")),
+                                                );
+                                        } else {
+                                            GLOBAL_MESSAGE
+                                                .write()
+                                                .push_back(NotificationInfo::new("SIWS Successful"));
+                                        }
+                                    });
                                 },
                                 class: "text-blue-700 hover:text-white hover:bg-blue-700 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 mt-5 text-sm  px-5 py-2 rounded-full",
                                 "SIGN IN"
@@ -100,7 +111,6 @@ pub fn SignInWithSolana() -> Element {
                         }
                     }
                 }
-
             }
         }
     }

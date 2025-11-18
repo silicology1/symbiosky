@@ -5,6 +5,7 @@ edition = "2021"
 
 [dependencies]
 dioxus = { workspace = true, features = ["router"] }
+dioxus-logger = {workspace= true}
 ui = { workspace = true }
 wallet-adapter = { workspace = true }
 solana-sdk = { workspace = true }
@@ -18,6 +19,11 @@ qrcodegen = { workspace = true }
 percent-encoding = { workspace = true }
 fastrand = { workspace = true }
 partial-idl-parser = { workspace = true }
+spl-associated-token-account = {workspace = true}
+wasm_client_solana = { workspace = true }
+borsh = { workspace = true }
+spl-token = { workspace = true }
+
 
 [features]
 default = ["web"]
