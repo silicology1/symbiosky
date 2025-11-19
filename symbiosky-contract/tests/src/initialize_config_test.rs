@@ -1,6 +1,6 @@
+use crate::constants::{INITIAL_SUPPLY, MINT_DECIMALS, SEED_CONFIG_ACCOUNT, SEED_MINT_ACCOUNT};
 use partial_idl_parser::AnchorIdlPartialData;
 use partial_idl_parser::{get_idl, idl_custom_path};
-use symbiosky_contract::{INITIAL_SUPPLY, MINT_DECIMALS, SEED_CONFIG_ACCOUNT, SEED_MINT_ACCOUNT};
 
 use std::env;
 use std::path::PathBuf;

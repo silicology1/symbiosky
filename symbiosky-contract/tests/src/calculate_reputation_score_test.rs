@@ -1,3 +1,7 @@
+use crate::constants::{
+    CONVICTION_LOCK_DURATION, INITIAL_SUPPLY, MINT_DECIMALS, REPUTATION_STAKE, SEED_CONFIG_ACCOUNT,
+    SEED_MINT_ACCOUNT,
+};
 use partial_idl_parser::AnchorIdlPartialData;
 use partial_idl_parser::{get_idl, idl_custom_path};
 use std::env;
@@ -5,10 +9,6 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use symbiosky_contract::state::reputation_proposal_state::AuthorState;
 use symbiosky_contract::state::reputation_voting_state::Scores;
-use symbiosky_contract::{
-    CONVICTION_LOCK_DURATION, INITIAL_SUPPLY, MINT_DECIMALS, REPUTATION_STAKE, SEED_CONFIG_ACCOUNT,
-    SEED_MINT_ACCOUNT,
-};
 
 use borsh::{BorshDeserialize, BorshSerialize};
 use litesvm::LiteSVM;

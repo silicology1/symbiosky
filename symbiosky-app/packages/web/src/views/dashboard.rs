@@ -1,3 +1,4 @@
+use crate::Route;
 use dioxus::prelude::*;
 
 #[component]
@@ -7,6 +8,13 @@ pub fn Dashboard() -> Element {
             h1 { class: "text-black dark:text-gray-300 text-6xl", "gm" }
 
             h2 { class: "dark:text-gray-300 text-2xl", "Say hi to your new Solana dApp." }
+
+            div { id: "config-details",
+                Link { to: Route::ConfigDetails(),
+                    h1 { "🌭 Config Details " }
+                }
+            }
+
 
             div { class: "text-center flex flex-col justify-between items-center",
                 h3 { class: "text-black dark:text-gray-300 text-md",

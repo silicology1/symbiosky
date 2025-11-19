@@ -5,7 +5,9 @@ use dioxus::prelude::*;
 use gloo_timers::callback::Timeout;
 use wallet_adapter::{ConnectionInfo, WalletAdapter};
 
-use crate::views::app_views::initialize_config::initialize_config_transaction::InitializeConfigTransaction;
+use crate::views::app_views::initialize_config::{
+    config_details::ConfigDetails, initialize_config_transaction::InitializeConfigTransaction,
+};
 use crate::{
     views::{AccountState, ClusterNetState},
     Accounts, AdapterCluster, ClusterStore, Clusters, Dashboard, Extras, Footer, Header,
@@ -205,9 +207,13 @@ pub enum Route {
         Extras(),
         #[route("/initialize-config")]
         InitializeConfigTransaction(),
+        #[route("/config")]
+        ConfigDetails(),
+
     #[end_layout]
     #[route("/:..route")]
     PageNotFound { route: Vec<String> },
+
 }
 
 #[component]

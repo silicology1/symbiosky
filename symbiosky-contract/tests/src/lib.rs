@@ -18,3 +18,5 @@ mod release_stake_of_author_test;
 
 #[cfg(test)]
 mod release_conviction_stake;
+
+pub mod constants;
