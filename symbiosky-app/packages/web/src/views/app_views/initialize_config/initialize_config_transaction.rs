@@ -1,10 +1,14 @@
+use crate::{
+    link_target_blank, trunk_cluster_name,
+    utils::{format_address_url, format_tx_url},
+};
 use borsh::BorshSerialize;
 use dioxus::prelude::*;
 use partial_idl_parser::AnchorIdlPartialData;
 use solana_sdk::{
     instruction::AccountMeta, instruction::Instruction, pubkey::Pubkey, transaction::Transaction,
 };
-use wallet_adapter::Utils;
+use wallet_adapter::{SendOptions, Utils};
 
 use crate::common::constants::{SEED_CONFIG_ACCOUNT, SEED_MINT_ACCOUNT};
 use spl_associated_token_account::get_associated_token_address;
@@ -22,7 +26,14 @@ struct InitializeConfigArgs {}
 
 #[component]
 pub fn InitializeConfigTransaction() -> Element {
+    let mut signature = use_signal(|| "".to_string());
     let mut public_key = [0u8; 32];
+
+    let tx = signature.read().clone();
+
+    let shortened_tx = wallet_adapter::Utils::shorten_base58(&tx)
+        .map(|tx| tx.to_string())
+        .unwrap_or(String::from("Invalid Address"));
 
     if let Ok(wallet_account) = ACTIVE_CONNECTION.read().connected_account() {
         public_key = wallet_account.public_key();
@@ -42,7 +53,7 @@ pub fn InitializeConfigTransaction() -> Element {
         div { class: "flex dark:bg-[#160231] bg-white flex-col w-[300px] p-5 rounded-lg dark:shadow-2xl shadow-sm border dark:border-none",
             div { class: "w-full flex flex-col items-center text-center text-true-blue justify-center mb-10",
                 div { class: "w-[80px] flex flex-col", {SignTxSvg()} }
-                div { class: "w-full text-sm", "Sign Transaction" }
+                div { class: "w-full text-sm", "Send Transaction" }
             }
             div { class: "text-lg text-center",
                 " Greetings from "
@@ -113,9 +124,10 @@ pub fn InitializeConfigTransaction() -> Element {
                                     tx.message.recent_blockhash = blockhash;
                                     let tx_bytes = bincode::serialize(&tx).unwrap();
                                     let cluster = CLUSTER_STORAGE.read().active_cluster().cluster();
+                                    let send_options = SendOptions::default();
                                     match WALLET_ADAPTER
                                         .read()
-                                        .sign_transaction(&tx_bytes, Some(cluster))
+                                        .sign_and_send_transaction(&tx_bytes, cluster, send_options)
                                         .await
                                     {
                                         Err(error) => {
@@ -128,29 +140,30 @@ pub fn InitializeConfigTransaction() -> Element {
                                                 )
                                         }
                                         Ok(output) => {
-                                            if let Err(error) = bincode::deserialize::<
-                                                Transaction,
-                                            >(&output[0]) {
-                                                GLOBAL_MESSAGE
-                                                    .write()
-                                                    .push_back(
-                                                        NotificationInfo::error(format!("SIGN TX ERROR: {error:?}")),
-                                                    );
-                                            } else {
-                                                GLOBAL_MESSAGE
-                                                    .write()
-                                                    .push_back(
-                                                        NotificationInfo::new("Sign Transaction Successful"),
-                                                    );
-                                            }
+                                            let signature_string = Utils::base58_signature(
+
+                                                output.clone(),
+                                            );
+                                            signature.set(signature_string);
+                                            GLOBAL_MESSAGE
+                                                .write()
+                                                .push_back(
+                                                    NotificationInfo::new(
+                                                        format!("Sign Transaction Successful: {}", output),
+                                                    ),
+                                                );
                                         }
                                     }
                                 }
                             }
                         });
                     },
-                    "SIGN TRANSACTION"
+                    "SEND TRANSACTION"
                 }
+            }
+
+            if !tx.is_empty() {
+                div { {link_target_blank(&format_tx_url(&tx), &shortened_tx)} }
             }
         }
     }

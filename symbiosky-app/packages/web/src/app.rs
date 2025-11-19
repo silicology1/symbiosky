@@ -156,7 +156,9 @@ fn Notification() -> Element {
     let mut key = Some(0u32);
 
     rsx! {
-        div { id:"notification", class: "cursor-pointer fixed z-1000 top-4 right-4 flex flex-col space-y-2 min-w-[300px] shadow-lg dark:border-gray-700
+        div {
+            id: "notification",
+            class: "cursor-pointer fixed z-1000 top-4 right-4 flex flex-col space-y-2 min-w-[300px] shadow-lg dark:border-gray-700
                text-gray-800 dark:text-gray-100
                bg-gray-50 dark:bg-gray-800",
             for notification_info in GLOBAL_MESSAGE.read().clone().iter() {
@@ -183,7 +185,6 @@ fn Notification() -> Element {
                             rounded-lg shadow-xl",
 
                     div { class: "ps-4 text-sm font-normal", "{notification_info.message()}" }
-
                 }
             }
         }
