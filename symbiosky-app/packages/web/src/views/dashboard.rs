@@ -15,6 +15,22 @@ pub fn Dashboard() -> Element {
                 }
             }
 
+            div { id: "feed-timeline-view",
+                Link {
+                    to: Route::FeedView {
+                        handle: "silicology.bsky.social".to_owned(),
+                    },
+                    h1 { "🌭 Profile View " }
+                }
+            }
+
+            div { id: "bsky-home-view",
+                Link { to: Route::BskyHome {},
+                    h1 { "🌭 Bsky Home " }
+                }
+            }
+
+
 
             div { class: "text-center flex flex-col justify-between items-center",
                 h3 { class: "text-black dark:text-gray-300 text-md",

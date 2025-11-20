@@ -28,5 +28,8 @@ pub use connect_first::*;
 mod extras_views;
 pub use extras_views::*;
 
-pub mod app_views;
-pub use app_views::*;
+pub mod contract_views;
+pub use contract_views::*;
+
+pub mod bsky_views;
+pub use bsky_views::*;

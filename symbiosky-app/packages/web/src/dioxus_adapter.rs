@@ -162,9 +162,10 @@ impl AdapterCluster {
     }
 }
 
+// Default Cluster
 impl Default for AdapterCluster {
     fn default() -> Self {
-        Self::devnet()
+        Self::localnet()
     }
 }
 

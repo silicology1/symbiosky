@@ -106,3 +106,14 @@ pub fn ConfigDetails() -> Element {
   let (config_pda, _config_bump) =
         Pubkey::find_program_address(&[SEED_CONFIG_ACCOUNT], &PROGRAM_ID);
 ```
+
+# Default cluster 
+
+It set on dioxus_adapter.rs
+```rust
+impl Default for AdapterCluster {
+    fn default() -> Self {
+        Self::localnet()
+    }
+}
+``

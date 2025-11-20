@@ -23,6 +23,7 @@ spl-associated-token-account = {workspace = true}
 wasm_client_solana = { workspace = true }
 borsh = { workspace = true }
 spl-token = { workspace = true }
+reqwest = { workspace = true }
 
 
 [features]

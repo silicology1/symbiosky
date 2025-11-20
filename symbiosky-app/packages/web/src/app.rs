@@ -5,9 +5,13 @@ use dioxus::prelude::*;
 use gloo_timers::callback::Timeout;
 use wallet_adapter::{ConnectionInfo, WalletAdapter};
 
-use crate::views::app_views::initialize_config::{
+use crate::views::bsky_views::feed_timeline_view::FeedView;
+use crate::views::contract_views::reputation_funding::{
     config_details::ConfigDetails, initialize_config_transaction::InitializeConfigTransaction,
 };
+
+use crate::views::bsky_views::pages::bskyhome::BskyHome;
+
 use crate::{
     views::{AccountState, ClusterNetState},
     Accounts, AdapterCluster, ClusterStore, Clusters, Dashboard, Extras, Footer, Header,
@@ -209,6 +213,10 @@ pub enum Route {
         InitializeConfigTransaction(),
         #[route("/config")]
         ConfigDetails(),
+        #[route("/feed/:handle")]
+        FeedView { handle: String },
+        #[route("/bsky-home")]
+        BskyHome(),
 
     #[end_layout]
     #[route("/:..route")]

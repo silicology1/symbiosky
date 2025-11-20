@@ -27,6 +27,7 @@ spl-associated-token-account = "7.0.0"
 wasm_client_solana = "0.9.0"
 borsh = { version = "1.5", features = ["derive"] }
 spl-token = "7.0.0"
+reqwest = { version = "0.12", features = ["json"] }
 
 # workspace
 ui = { path = "packages/ui" }
