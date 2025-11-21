@@ -28,12 +28,12 @@ struct ReleaseAuthorStakeArgs {
 }
 
 #[derive(PartialEq, Clone, Props)]
-struct RleaseAuthorStakeProps {
+pub struct ReleaseAuthorStakeProps {
     proposal_id: u64,
 }
 
 #[component]
-pub fn ReleaseAuthorStake(props: RleaseAuthorStakeProps) -> Element {
+pub fn ReleaseAuthorStake(props: ReleaseAuthorStakeProps) -> Element {
     let mut signature = use_signal(|| "".to_string());
     let mut public_key = [0u8; 32];
 

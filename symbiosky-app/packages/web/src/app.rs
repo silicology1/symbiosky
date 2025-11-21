@@ -7,7 +7,12 @@ use wallet_adapter::{ConnectionInfo, WalletAdapter};
 
 use crate::views::bsky_views::feed_timeline_view::FeedView;
 use crate::views::contract_views::reputation_funding::{
-    config_details::ConfigDetails, initialize_config_transaction::InitializeConfigTransaction,
+    config_details::ConfigDetails, conviction_vote_form::ConvictionVoteForm,
+    initialize_config_transaction::InitializeConfigTransaction,
+    initialize_proposal_form::InitializeProposalForm,
+    release_author_stake_form::ReleaseAuthorStakeForm,
+    release_conviction_stake_form::ReleaseConvictionStakeForm,
+    reputation_score_form::ReputationScoreForm,
 };
 
 use crate::views::bsky_views::pages::bskyhome::BskyHome;
@@ -217,6 +222,16 @@ pub enum Route {
         FeedView { handle: String },
         #[route("/bsky-home")]
         BskyHome(),
+        #[route("/initialize-proposal")]
+        InitializeProposalForm(),
+        #[route("/conviction-vote")]
+        ConvictionVoteForm(),
+        #[route("/reputation-score")]
+        ReputationScoreForm(),
+        #[route("/release-author-stake")]
+        ReleaseAuthorStakeForm(),
+        #[route("/release-conviction-stake")]
+        ReleaseConvictionStakeForm(),
 
     #[end_layout]
     #[route("/:..route")]

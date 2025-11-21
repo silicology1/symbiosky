@@ -27,7 +27,7 @@ struct InitializeProposalArgs {
 }
 
 #[derive(PartialEq, Clone, Props)]
-struct InitializeProposalProps {
+pub struct InitializeProposalProps {
     evidence: String,
     proposal_id: u64,
 }

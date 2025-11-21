@@ -11,7 +11,7 @@ pub fn Dashboard() -> Element {
 
             div { id: "config-details",
                 Link { to: Route::ConfigDetails(),
-                    h1 { "🌭 Config Details " }
+                    p { "🌭 Config Details " }
                 }
             }
 
@@ -20,17 +20,45 @@ pub fn Dashboard() -> Element {
                     to: Route::FeedView {
                         handle: "silicology.bsky.social".to_owned(),
                     },
-                    h1 { "🌭 Profile View " }
+                    p { "🌭 Profile View " }
                 }
             }
 
             div { id: "bsky-home-view",
                 Link { to: Route::BskyHome {},
-                    h1 { "🌭 Bsky Home " }
+                    p { "🌭 Bsky Home " }
                 }
             }
 
+            div { id: "initialize-proposal-view",
+                Link { to: Route::InitializeProposalForm {},
+                    p { "🌭 Initialize Proposal" }
+                }
+            }
 
+            div { id: "conviction-vote-view",
+                Link { to: Route::ConvictionVoteForm {},
+                    p { "🌭 Conviction Vote" }
+                }
+            }
+            div { id: "reputation-score-view",
+                Link { to: Route::ReputationScoreForm {},
+                    p { "🌭 Reputation Score" }
+                }
+            }
+
+            div { id: "release-author-stake-view",
+                Link { to: Route::ReleaseAuthorStakeForm {},
+                    p { "🌭 Release Author Stake" }
+                }
+            }
+            div { id: "release-conviction-stake-view",
+                Link {
+                    to: Route::ReleaseConvictionStakeForm {
+                    },
+                    p { "🌭 Release Conviction Stake" }
+                }
+            }
 
             div { class: "text-center flex flex-col justify-between items-center",
                 h3 { class: "text-black dark:text-gray-300 text-md",

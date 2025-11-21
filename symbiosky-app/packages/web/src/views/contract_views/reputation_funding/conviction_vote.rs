@@ -31,7 +31,7 @@ struct ConvictionVoteArgs {
 }
 
 #[derive(PartialEq, Clone, Props)]
-struct ConvictionVoteProps {
+pub struct ConvictionVoteProps {
     author: Pubkey,
     proposal_id: u64,
     score: u8,

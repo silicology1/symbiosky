@@ -28,7 +28,7 @@ struct ReleaseConvictionStakeArgs {
 }
 
 #[derive(PartialEq, Clone, Props)]
-struct ReleaseConvictionStakeProps {
+pub struct ReleaseConvictionStakeProps {
     author: Pubkey,
     proposal_id: u64,
 }

@@ -28,7 +28,7 @@ struct CalculateScoreArgs {
 }
 
 #[derive(PartialEq, Clone, Props)]
-struct ReputationScoreProps {
+pub struct ReputationScoreProps {
     author: Pubkey,
     proposal_id: u64,
 }
