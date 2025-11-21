@@ -1,4 +1,9 @@
 use crate::views::contract_views::reputation_funding::conviction_vote::ConvictionVote;
+use crate::views::contract_views::reputation_funding::score_form::{
+    civic_issues_score::CivicIssuesScore, education_score::LongFormEducationScore,
+    journalism_score::JournalismScoreForm, open_source_score::OpenSourceDevlogScore,
+    research_academia_score::ResearchAcademiaScore,
+};
 use dioxus::prelude::*;
 use solana_sdk::pubkey::Pubkey;
 use std::str::FromStr;
@@ -10,6 +15,7 @@ pub fn ConvictionVoteForm() -> Element {
     let mut score = use_signal(|| 0u8);
     let mut conviction = use_signal(|| 1u8);
     let mut stake_amount = use_signal(|| 0u64);
+    let mut selected = use_signal(|| "Journalism".to_string());
 
     let mut parsed_pubkey = use_signal(|| None as Option<Pubkey>);
     let mut author_error = use_signal(|| "".to_string());
@@ -23,6 +29,49 @@ pub fn ConvictionVoteForm() -> Element {
             ",
 
             h2 { class: "text-2xl font-bold mb-6 dark:text-white", "Conviction Voting" }
+            div { class: "max-w-2xl mx-auto mt-8 mb-8 space-y-6",
+
+                // ----- Category Selector -----
+                div { class: "flex flex-col space-y-2",
+                    label { class: "font-semibold", "Choose Evaluation Category" }
+
+                    select {
+                        class: "p-2 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-gray-200",
+                        value: "{selected()}",
+                        oninput: move |evt| {
+                            selected.set(evt.value().to_string());
+                        },
+
+                        option { value: "Journalism", "Journalism" }
+                        option { value: "Research", "Research & Academia" }
+                        option { value: "Civic", "Civic Issues" }
+                        option { value: "Education", "Education" }
+                        option { value: "Devlog", "Open-source Devlogs" }
+                    }
+                }
+
+                // ----- Conditional Rendering -----
+                match selected().as_str() {
+                    "Journalism" => rsx! {
+                        JournalismScoreForm {}
+                    },
+                    "Research" => rsx! {
+                        ResearchAcademiaScore {}
+                    },
+                    "Civic" => rsx! {
+                        CivicIssuesScore {}
+                    },
+                    "Education" => rsx! {
+                        LongFormEducationScore {}
+                    },
+                    "Devlog" => rsx! {
+                        OpenSourceDevlogScore {}
+                    },
+                    _ => rsx! {
+                        div { "Invalid selection" }
+                    },
+                }
+            }
 
             // ------- Author Pubkey -------
             div { class: "space-y-1 mb-4",
@@ -87,12 +136,12 @@ pub fn ConvictionVoteForm() -> Element {
             // ------- Score -------
             div { class: "space-y-1 mb-4",
 
-                label { class: "font-medium text-gray-700 dark:text-gray-300", "Score (0–5)" }
+                label { class: "font-medium text-gray-700 dark:text-gray-300", "Score (0–10)" }
 
                 input {
                     r#type: "number",
                     min: "0",
-                    max: "5",
+                    max: "10",
                     value: score(),
                     class: "
                         w-full p-3 rounded-xl border

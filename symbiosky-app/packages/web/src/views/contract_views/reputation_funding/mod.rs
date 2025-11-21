@@ -10,3 +10,4 @@ pub mod release_conviction_stake;
 pub mod release_conviction_stake_form;
 pub mod reputation_score;
 pub mod reputation_score_form;
+pub mod score_form;
