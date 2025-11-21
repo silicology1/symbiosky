@@ -124,7 +124,6 @@ pub fn FeedView(handle: String) -> Element {
                             rsx! {
                                 li { class: "rounded-2xl border p-4 shadow",
 
-        
                                     p { class: "font-semibold",
                                         "{item.post.author.displayName.clone().unwrap_or(item.post.author.handle.clone())}"
                                     }

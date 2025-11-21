@@ -21,16 +21,12 @@ pub fn ReleaseConvictionStakeForm() -> Element {
                 dark:bg-gray-900/60 dark:border-gray-700
             ",
 
-            h2 { class: "text-2xl font-bold mb-6 dark:text-white",
-                "Release Conviction Stake"
-            }
+            h2 { class: "text-2xl font-bold mb-6 dark:text-white", "Release Conviction Stake" }
 
             // -------- Author Pubkey --------
             div { class: "space-y-1 mb-4",
 
-                label { class: "font-medium text-gray-700 dark:text-gray-300",
-                    "Author Pubkey"
-                }
+                label { class: "font-medium text-gray-700 dark:text-gray-300", "Author Pubkey" }
 
                 input {
                     r#type: "text",
@@ -51,8 +47,7 @@ pub fn ReleaseConvictionStakeForm() -> Element {
                 }
 
                 if !author_error().is_empty() {
-                    div {
-                        class: "
+                    div { class: "
                             mt-2 p-3 rounded-xl border border-red-600
                             bg-red-600/10 text-red-700 dark:text-red-400
                             dark:border-red-500 dark:bg-red-900/30
@@ -64,9 +59,7 @@ pub fn ReleaseConvictionStakeForm() -> Element {
 
             // -------- Proposal ID --------
             div { class: "space-y-1 mb-6",
-                label { class: "font-medium text-gray-700 dark:text-gray-300",
-                    "Proposal ID"
-                }
+                label { class: "font-medium text-gray-700 dark:text-gray-300", "Proposal ID" }
 
                 input {
                     r#type: "number",
@@ -103,8 +96,7 @@ pub fn ReleaseConvictionStakeForm() -> Element {
                             *submitted.write() = true;
                         }
                         Err(_) => {
-                            *author_error.write() =
-                                "❌ Invalid Pubkey format".to_string();
+                            *author_error.write() = "❌ Invalid Pubkey format".to_string();
                             *submitted.write() = false;
                             *parsed_pubkey.write() = None;
                         }
@@ -117,10 +109,7 @@ pub fn ReleaseConvictionStakeForm() -> Element {
             if submitted() {
                 if let Some(pubkey) = parsed_pubkey() {
                     div { class: "mt-8",
-                        ReleaseConvictionStake {
-                            author: pubkey,
-                            proposal_id: proposal_id(),
-                        }
+                        ReleaseConvictionStake { author: pubkey, proposal_id: proposal_id() }
                     }
                 }
             }

@@ -16,25 +16,18 @@ pub fn ConvictionVoteForm() -> Element {
     let mut submitted = use_signal(|| false);
 
     rsx! {
-        div {
-            class: "
+        div { class: "
                 max-w-xl mx-auto mt-10 p-8 rounded-2xl shadow-xl border
                 bg-white/70 backdrop-blur-sm
                 dark:bg-gray-900/60 dark:border-gray-700
             ",
 
-            h2 {
-                class: "text-2xl font-bold mb-6 dark:text-white",
-                "Conviction Voting"
-            }
+            h2 { class: "text-2xl font-bold mb-6 dark:text-white", "Conviction Voting" }
 
             // ------- Author Pubkey -------
             div { class: "space-y-1 mb-4",
 
-                label {
-                    class: "font-medium text-gray-700 dark:text-gray-300",
-                    "Author Pubkey"
-                }
+                label { class: "font-medium text-gray-700 dark:text-gray-300", "Author Pubkey" }
 
                 input {
                     r#type: "text",
@@ -56,8 +49,7 @@ pub fn ConvictionVoteForm() -> Element {
 
                 // Error box
                 if !author_error().is_empty() {
-                    div {
-                        class: "
+                    div { class: "
                             mt-2 p-3 rounded-xl border border-red-600
                             bg-red-600/10 text-red-700
                             dark:text-red-400 dark:border-red-500
@@ -71,10 +63,7 @@ pub fn ConvictionVoteForm() -> Element {
             // ------- Proposal ID -------
             div { class: "space-y-1 mb-4",
 
-                label {
-                    class: "font-medium text-gray-700 dark:text-gray-300",
-                    "Proposal ID"
-                }
+                label { class: "font-medium text-gray-700 dark:text-gray-300", "Proposal ID" }
 
                 input {
                     r#type: "number",
@@ -98,10 +87,7 @@ pub fn ConvictionVoteForm() -> Element {
             // ------- Score -------
             div { class: "space-y-1 mb-4",
 
-                label {
-                    class: "font-medium text-gray-700 dark:text-gray-300",
-                    "Score (0–5)"
-                }
+                label { class: "font-medium text-gray-700 dark:text-gray-300", "Score (0–5)" }
 
                 input {
                     r#type: "number",
@@ -129,10 +115,7 @@ pub fn ConvictionVoteForm() -> Element {
             // ------- Conviction multiplier -------
             div { class: "space-y-1 mb-4",
 
-                label {
-                    class: "font-medium text-gray-700 dark:text-gray-300",
-                    "Conviction Level (1–6)"
-                }
+                label { class: "font-medium text-gray-700 dark:text-gray-300", "Conviction Level (1–6)" }
 
                 select {
                     value: conviction(),
@@ -159,10 +142,7 @@ pub fn ConvictionVoteForm() -> Element {
             // ------- Stake amount -------
             div { class: "space-y-1 mb-6",
 
-                label {
-                    class: "font-medium text-gray-700 dark:text-gray-300",
-                    "Stake Amount"
-                }
+                label { class: "font-medium text-gray-700 dark:text-gray-300", "Stake Amount" }
 
                 input {
                     r#type: "number",

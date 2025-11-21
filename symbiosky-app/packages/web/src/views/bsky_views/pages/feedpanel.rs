@@ -47,9 +47,8 @@ pub fn FeedPanel() -> Element {
                         .map(|(title, body)| {
                             rsx! {
                                 article { class: "bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm hover:shadow-md
-                                                                                                                                                                                                                                                                        dark:shadow-none transition-all duration-200 border border-gray-100 dark:border-gray-700",
+                                                                                                                                                                                                                                                                                                        dark:shadow-none transition-all duration-200 border border-gray-100 dark:border-gray-700",
 
-                
                                     h3 { class: "font-semibold text-gray-900 dark:text-gray-100", "{title}" }
                                     p { class: "mt-2 text-sm text-gray-700 dark:text-gray-300", "{body}" }
                                     div { class: "mt-3 flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400",

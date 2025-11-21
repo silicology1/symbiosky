@@ -13,22 +13,17 @@ pub fn ReputationScoreForm() -> Element {
     let mut author_error = use_signal(|| "".to_string());
 
     rsx! {
-        div {
-            class: "
+        div { class: "
                 max-w-xl mx-auto mt-10 p-8 rounded-2xl shadow-xl border
                 bg-white/70 backdrop-blur-sm
                 dark:bg-gray-900/60 dark:border-gray-700
             ",
 
-            h2 { class: "text-2xl font-bold mb-6 dark:text-white",
-                "Reputation Score"
-            }
+            h2 { class: "text-2xl font-bold mb-6 dark:text-white", "Reputation Score" }
 
             // -------- Author --------
             div { class: "space-y-1 mb-4",
-                label { class: "font-medium dark:text-gray-300 text-gray-700",
-                    "Author Pubkey"
-                }
+                label { class: "font-medium dark:text-gray-300 text-gray-700", "Author Pubkey" }
                 input {
                     r#type: "text",
                     value: author(),
@@ -49,8 +44,7 @@ pub fn ReputationScoreForm() -> Element {
 
                 // Error message
                 if !author_error().is_empty() {
-                    div {
-                        class: "
+                    div { class: "
                             mt-2 p-3 rounded-xl border border-red-600
                             bg-red-600/10 text-red-700 dark:text-red-400
                             dark:border-red-500 dark:bg-red-900/30
@@ -62,9 +56,7 @@ pub fn ReputationScoreForm() -> Element {
 
             // -------- Proposal ID --------
             div { class: "space-y-1 mb-6",
-                label { class: "font-medium dark:text-gray-300 text-gray-700",
-                    "Proposal ID"
-                }
+                label { class: "font-medium dark:text-gray-300 text-gray-700", "Proposal ID" }
                 input {
                     r#type: "number",
                     value: proposal_id(),
@@ -100,8 +92,7 @@ pub fn ReputationScoreForm() -> Element {
                             *submitted.write() = true;
                         }
                         Err(_) => {
-                            *author_error.write() =
-                                "❌ Invalid Pubkey format".to_string();
+                            *author_error.write() = "❌ Invalid Pubkey format".to_string();
                             *submitted.write() = false;
                             *parsed_pubkey.write() = None;
                         }
@@ -114,10 +105,7 @@ pub fn ReputationScoreForm() -> Element {
             if submitted() {
                 if let Some(pubkey) = parsed_pubkey() {
                     div { class: "mt-8",
-                        ReputationScore {
-                            author: pubkey,
-                            proposal_id: proposal_id(),
-                        }
+                        ReputationScore { author: pubkey, proposal_id: proposal_id() }
                     }
                 }
             }
