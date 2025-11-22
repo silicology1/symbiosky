@@ -38,4 +38,12 @@ pub enum VotingError {
     StakeAlreadyReleased,
     #[msg("Nothing to release.")]
     NothingToRelease,
+    #[msg("Invalid author.")]
+    InvalidAuthor,
+    #[msg("Final score not set.")]
+    FinalScoreNotSet,
+    #[msg("Score expired.")]
+    ScoreExpired,
+    #[msg("Reward already released.")]
+    RewardAlreadyReleased,
 }

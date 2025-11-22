@@ -43,6 +43,7 @@ pub fn initialize_proposal_handler(
     proposal.score_updated_at = None;
     proposal.proposal_stake = config.reputation_stake;
     proposal.stake_released = false;
+    proposal.reward_released = false;
     proposal.bump = ctx.bumps.proposal;
 
     // ✅ Update author's reputation state

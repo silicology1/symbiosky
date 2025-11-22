@@ -11,6 +11,7 @@ pub struct Proposal {
     pub stake_released: bool,
     pub final_score: Option<u64>,
     pub score_updated_at: Option<i64>,
+    pub reward_released: bool,
     pub bump: u8,
 }
 
