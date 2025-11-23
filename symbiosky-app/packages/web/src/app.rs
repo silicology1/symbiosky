@@ -25,7 +25,7 @@ use crate::{
 
 const FAVICON: Asset = asset!("/assets/favicon.png");
 const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
-pub(crate) const LOGO: Asset = asset!("/assets/logo.png");
+pub(crate) const LOGO: Asset = asset!("/assets/logo.svg");
 
 pub(crate) static WALLET_ADAPTER: GlobalSignal<WalletAdapter> =
     Signal::global(|| WalletAdapter::init().unwrap());
@@ -95,7 +95,7 @@ pub(crate) fn App() -> Element {
     rsx! {
         document::Link { rel: "icon", href: FAVICON }
         document::Link { rel: "stylesheet", href: TAILWIND_CSS }
-        document::Title { "Rust Wallet Adapter" }
+        document::Title { "Symbiosky" }
 
         div { class: "w-full flex min-h-screen font-[sans-serif] bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
 
@@ -126,7 +126,7 @@ pub fn ThemeToggleButton() -> Element {
     rsx! {
         button {
             onclick: toggle,
-            class: "px-3 py-2 rounded-lg bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
+            class: "px-3 text-gray-800 dark:text-gray-100",
             if theme() == "light" {
                 "🌙 Dark"
             } else {

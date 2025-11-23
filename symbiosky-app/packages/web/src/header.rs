@@ -24,9 +24,17 @@ pub fn Header() -> Element {
 
     rsx! {
         div { class: "flex flex-col w-full gap-4 justify-between items-center bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
-            nav { class: "flex w-full justify-between items-center p-1 shadow-sm border-b bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100",
-                div { class: "p-1 w-[25%] md:w-[15%]",
+            nav { class: "flex w-full justify-between items-center p-2
+                   bg-white dark:bg-gray-900
+                   text-gray-800 dark:text-gray-100
+                   shadow-sm rounded-xl",
+                div { class: "p-1 w-[10%] md:w-[5%]",
                     img { src: LOGO, alt: "LOGO" }
+
+                }
+
+                div {
+                    p {class: "text-2xl font-bold tracking-wider", "Symbiosky"}
                 }
 
                 div { class: "flex w-[75%] items-center justify-center hidden md:inline-flex",
@@ -204,7 +212,7 @@ pub fn ConnectWalletModalModal(show_modal: Signal<bool>, show_connecting: Signal
 fn NavItem(route: fn() -> Route, text: &str) -> Element {
     rsx! {
         Link {
-            class: "w-full md:w-[10%] rounded-lg text-center p-1",
+            class: "w-full md:w-[10%] rounded-lg text-center p-1 hover:bg-gray-100 dark:hover:bg-gray-800",
             to: route(),
             {text}
         }
