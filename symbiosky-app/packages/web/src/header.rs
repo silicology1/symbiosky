@@ -30,7 +30,6 @@ pub fn Header() -> Element {
                    shadow-sm rounded-xl",
                 div { class: "p-1 w-[10%] md:w-[5%]",
                     img { src: LOGO, alt: "LOGO" }
-                
                 }
 
                 div {

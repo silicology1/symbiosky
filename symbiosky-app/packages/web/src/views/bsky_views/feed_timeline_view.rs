@@ -93,16 +93,7 @@ fn ImageModal(open: bool, img_url: String, onclose: EventHandler<()>) -> Element
                 }
 
                 button {
-                    class: "absolute top-2 right-2
-                                w-8 h-8
-                                flex items-center justify-center
-                                rounded-full
-                                border border-gray-300 dark:border-gray-600
-                                bg-white dark:bg-gray-800
-                                text-gray-600 dark:text-gray-300
-                                hover:bg-gray-100 dark:hover:bg-gray-700
-                                hover:text-gray-900 dark:hover:text-white
-                                transition-all shadow-sm",
+                    class: "absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white transition-all shadow-sm",
                     onclick: move |_| onclose(()),
                     "✕"
                 }
@@ -138,9 +129,7 @@ pub fn FeedView(handle: String) -> Element {
         }
 
         div {
-            class: "p-6 max-w-3xl mx-auto transition-colors
-                     bg-gray-50 text-gray-900
-                     dark:bg-gray-900 dark:text-gray-100 space-y-4",
+            class: "p-6 max-w-3xl mx-auto transition-colors bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 space-y-4",
 
             h1 { class: "text-2xl font-bold mb-6", "Bluesky Feed for {handle}" }
 
@@ -262,9 +251,8 @@ pub fn FeedView(handle: String) -> Element {
                                 }
                             }
                             rsx! {
-                                li { class: "rounded-2xl border border-gray-300 dark:border-gray-700
-                                                                             p-5 shadow-sm bg-white dark:bg-gray-800
-                                                                             transition-all duration-200 hover:shadow-lg space-y-4",
+                                li { class: "rounded-2xl border border-gray-300 dark:border-gray-700 p-5 shadow-sm bg-white dark:bg-gray-800 transition-all duration-200 hover:shadow-lg space-y-4",
+
         
                                     div { class: "flex items-center gap-3",
                                         div { class: "flex flex-col",
@@ -274,15 +262,11 @@ pub fn FeedView(handle: String) -> Element {
                                             p { class: "text-gray-500 dark:text-gray-400 text-sm", "@{item.post.author.handle}" }
                                         }
                                     }
-        
                                     p { class: "text-base leading-relaxed whitespace-pre-wrap", "{text}" }
-        
                                     if !images.is_empty() {
                                         div { class: "grid grid-cols-2 gap-3", // 2 columns like the screenshot
                                             for (thumb , full) in images {
-                                                div { class: "relative w-full aspect-square rounded-xl overflow-hidden
-                                                                                            border border-gray-300 dark:border-gray-700 bg-black cursor-pointer",
-        
+                                                div { class: "relative w-full aspect-square rounded-xl overflow-hidden border border-gray-300 dark:border-gray-700 bg-black cursor-pointer",
                                                     img {
                                                         src: "{thumb}",
                                                         class: "absolute inset-0 w-full h-full object-cover hover:opacity-80 transition",
@@ -301,8 +285,7 @@ pub fn FeedView(handle: String) -> Element {
                                     if !links.is_empty() {
                                         div { class: "space-y-2",
                                             for link in links {
-                                                div { class: "border rounded-xl p-3 bg-gray-100 dark:bg-gray-700
-                                                                                              hover:bg-gray-200 dark:hover:bg-gray-600 transition",
+                                                div { class: "border rounded-xl p-3 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition",
                                                     a {
                                                         href: "{link}",
                                                         target: "_blank",
@@ -313,7 +296,6 @@ pub fn FeedView(handle: String) -> Element {
                                             }
                                         }
                                     }
-        
                                     a {
                                         href: "{post_url}",
                                         target: "_blank",

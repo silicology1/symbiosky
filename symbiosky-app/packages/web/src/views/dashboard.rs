@@ -75,8 +75,6 @@ pub fn Dashboard() -> Element {
                     }
                 }
             }
-        
-
         }
     }
 }
