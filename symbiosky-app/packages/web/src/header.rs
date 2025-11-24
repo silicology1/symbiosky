@@ -30,11 +30,11 @@ pub fn Header() -> Element {
                    shadow-sm rounded-xl",
                 div { class: "p-1 w-[10%] md:w-[5%]",
                     img { src: LOGO, alt: "LOGO" }
-
+                
                 }
 
                 div {
-                    p {class: "text-2xl font-bold tracking-wider", "Symbiosky"}
+                    p { class: "text-2xl font-bold tracking-wider", "Symbiosky" }
                 }
 
                 div { class: "flex w-[75%] items-center justify-center hidden md:inline-flex",

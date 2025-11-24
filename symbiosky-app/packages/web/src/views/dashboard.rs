@@ -9,7 +9,9 @@ pub fn Dashboard() -> Element {
 
             div { id: "config-details",
                 Link { to: Route::ConfigDetails(),
-                    p { "🌭 Config Details " }
+                    p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
+                        "🛠️ Config Details "
+                    }
                 }
             }
 
@@ -18,46 +20,62 @@ pub fn Dashboard() -> Element {
                     to: Route::FeedView {
                         handle: "silicology.bsky.social".to_owned(),
                     },
-                    p { "🌭 Profile View " }
+                    p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
+                        "👤 Profile View "
+                    }
                 }
             }
 
             div { id: "bsky-home-view",
                 Link { to: Route::BskyHome {},
-                    p { "🌭 Bsky Home " }
+                    p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
+                        "🏠 Bsky Home "
+                    }
                 }
             }
 
             div { id: "initialize-proposal-view",
                 Link { to: Route::InitializeProposalForm {},
-                    p { "🌭 Initialize Proposal" }
+                    p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
+                        "📝 Initialize Proposal"
+                    }
                 }
             }
 
             div { id: "conviction-vote-view",
                 Link { to: Route::ConvictionVoteForm {},
-                    p { "🌭 Conviction Vote" }
+                    p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
+                        "🗳️ Conviction Vote"
+                    }
                 }
             }
+
             div { id: "reputation-score-view",
                 Link { to: Route::ReputationScoreForm {},
-                    p { "🌭 Reputation Score" }
+                    p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
+                        "🌟 Reputation Score"
+                    }
                 }
             }
 
             div { id: "release-author-stake-view",
                 Link { to: Route::ReleaseAuthorStakeForm {},
-                    p { "🌭 Release Author Stake" }
+                    p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
+                        "🔓 Release Author Stake"
+                    }
                 }
             }
+
             div { id: "release-conviction-stake-view",
                 Link {
                     to: Route::ReleaseConvictionStakeForm {
                     },
-                    p { "🌭 Release Conviction Stake" }
+                    p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
+                        "💰 Release Conviction Stake"
+                    }
                 }
             }
-
+        
 
         }
     }

@@ -124,9 +124,7 @@ pub fn ThemeToggleButton() -> Element {
     };
 
     rsx! {
-        button {
-            onclick: toggle,
-            class: "px-3 text-gray-800 dark:text-gray-100",
+        button { onclick: toggle, class: "px-3 text-gray-800 dark:text-gray-100",
             if theme() == "light" {
                 "🌙 Dark"
             } else {
