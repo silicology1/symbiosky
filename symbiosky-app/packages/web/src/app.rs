@@ -50,7 +50,7 @@ pub(crate) static ACTIVE_CONNECTION: GlobalSignal<ConnectionInfo> =
 #[component]
 pub(crate) fn App() -> Element {
     let wallet_event_listener = WALLET_ADAPTER.read().events().clone();
-    let theme = use_signal(|| "light".to_string());
+    let theme = use_signal(|| "dark".to_string());
 
     use_context_provider(|| theme);
 

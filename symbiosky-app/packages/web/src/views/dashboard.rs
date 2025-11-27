@@ -18,7 +18,7 @@ pub fn Dashboard() -> Element {
             div { id: "feed-timeline-view",
                 Link {
                     to: Route::FeedView {
-                        handle: "silicology.bsky.social".to_owned(),
+                        handle: "symbiosky.bsky.social".to_owned(),
                     },
                     p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
                         "👤 Profile View "

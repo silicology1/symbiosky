@@ -24,6 +24,9 @@ wasm_client_solana = { workspace = true }
 borsh = { workspace = true }
 spl-token = { workspace = true }
 reqwest = { workspace = true }
+dioxus-sdk = { workspace = true }
+dioxus-sdk-util = { workspace = true }
+
 
 
 [features]

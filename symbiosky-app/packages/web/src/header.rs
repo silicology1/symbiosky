@@ -233,7 +233,8 @@ fn NavClusterItem() -> Element {
                     CLUSTER_STORAGE.write().set_active_cluster(cluster);
                     GLOBAL_MESSAGE.write().push_back(NotificationInfo::new(cluster_identifier));
                 },
-                class: "flex text-sm bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 rounded-full md:py-1 md:px-4 appearance-none text-center cursor-pointer",
+                class: "w-full md:w-auto px-4 py-1.5 text-sm font-medium bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 rounded-full shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:focus:ring-blue-400/40 appearance-none pr-8 relative",
+                style: "outline: none;",
                 for adapter_cluster in CLUSTER_STORAGE.read().get_clusters() {
 
                     option {
@@ -245,6 +246,7 @@ fn NavClusterItem() -> Element {
                     }
                 }
             }
+        
         }
     }
 }

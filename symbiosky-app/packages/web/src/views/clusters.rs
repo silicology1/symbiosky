@@ -21,7 +21,7 @@ pub fn Clusters() -> Element {
                     onclick: move |_| {
                         show_add_cluster_modal.set(true);
                     },
-                    class: "bg-true-blue text-sm text-white px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
+                    class: "text-sm  px-5 py-2 mt-5 rounded-full",
                     "ADD CLUSTER"
                 }
                 div { class: "flex flex-wrap w-full items-stretch justify-center gap-4 mt-20",
