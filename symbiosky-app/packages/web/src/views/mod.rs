@@ -33,3 +33,6 @@ pub use contract_views::*;
 
 pub mod bsky_views;
 pub use bsky_views::*;
+
+pub mod spl_token_transfer;
+pub use spl_token_transfer::*;

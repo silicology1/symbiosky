@@ -14,6 +14,7 @@ use crate::views::contract_views::reputation_funding::{
     release_conviction_stake_form::ReleaseConvictionStakeForm,
     reputation_score_form::ReputationScoreForm,
 };
+use crate::views::spl_token_transfer::token_transfer::TokenTransfer;
 
 use crate::views::bsky_views::pages::bskyhome::BskyHome;
 
@@ -230,6 +231,8 @@ pub enum Route {
         ReleaseAuthorStakeForm(),
         #[route("/release-conviction-stake")]
         ReleaseConvictionStakeForm(),
+        #[route("/token-transfer")]
+        TokenTransfer(),
 
     #[end_layout]
     #[route("/:..route")]
