@@ -26,6 +26,8 @@ spl-token = { workspace = true }
 reqwest = { workspace = true }
 dioxus-sdk = { workspace = true }
 dioxus-sdk-util = { workspace = true }
+anchor-lang = {workspace = true}
+solana-program = {workspace = true}
 
 
 

@@ -10,6 +10,7 @@ use crate::views::contract_views::reputation_funding::{
     config_details::ConfigDetails, conviction_vote_form::ConvictionVoteForm,
     initialize_config_transaction::InitializeConfigTransaction,
     initialize_proposal_form::InitializeProposalForm,
+    proposal_details_view_form::ProposalDetailsViewForm,
     release_author_stake_form::ReleaseAuthorStakeForm,
     release_conviction_stake_form::ReleaseConvictionStakeForm,
     reputation_score_form::ReputationScoreForm,
@@ -233,6 +234,8 @@ pub enum Route {
         ReleaseConvictionStakeForm(),
         #[route("/token-transfer")]
         TokenTransfer(),
+        #[route("/proposal-details")]
+        ProposalDetailsViewForm(),
 
     #[end_layout]
     #[route("/:..route")]

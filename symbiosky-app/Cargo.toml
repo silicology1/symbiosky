@@ -30,6 +30,8 @@ spl-token = "7.0.0"
 reqwest = { version = "0.12", features = ["json"] }
 dioxus-sdk = {version = "0.7.0", features = ['util']}
 dioxus-sdk-util = "0.7.0"
+anchor-lang = { version = "0.31.1"}
+solana-program = "2.3.0"
 
 # workspace
 ui = { path = "packages/ui" }

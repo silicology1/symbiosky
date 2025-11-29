@@ -14,8 +14,8 @@ pub fn initialize_proposal_handler(
     evidence: String,
 ) -> Result<()> {
     let clock = Clock::get()?;
-    let proposal = &mut ctx.accounts.proposal;
     let author_state = &mut ctx.accounts.author_state;
+
     let config = &ctx.accounts.config_account;
 
     // ✅ Enforce cooldown: one proposal allowed every 3 months
@@ -36,23 +36,38 @@ pub fn initialize_proposal_handler(
         &ctx.accounts.token_program,
     )?;
 
-    // ✅ Initialize proposal data
-    proposal.author = ctx.accounts.author.key();
-    proposal.evidence = evidence;
-    proposal.final_score = None;
-    proposal.score_updated_at = None;
-    proposal.proposal_stake = config.reputation_stake;
-    proposal.stake_released = false;
-    proposal.reward_released = false;
-    proposal.bump = ctx.bumps.proposal;
+    *ctx.accounts.proposal = Proposal {
+        author: ctx.accounts.author.key(),
+        evidence,
+        proposal_submit_time: clock.unix_timestamp,
+        proposal_stake: config.reputation_stake,
+        stake_released: false,
+        final_score: None,
+        score_updated_at: None,
+        reward_released: false,
+        bump: ctx.bumps.proposal,
+    };
 
-    // ✅ Update author's reputation state
-    author_state.author = ctx.accounts.author.key();
-    author_state.proposal_id = author_state
+    let proposal_id = author_state
         .proposal_id
         .checked_add(1)
         .ok_or(VotingError::OverflowError)?;
-    author_state.latest_proposal_submit_time = Some(clock.unix_timestamp);
+
+    if author_state.proposal_id == 0 && author_state.latest_proposal_submit_time.is_none() {
+        *ctx.accounts.author_state = AuthorState {
+            author: ctx.accounts.author.key(),
+            proposal_id: 0,
+            latest_proposal_submit_time: Some(clock.unix_timestamp),
+            final_score: None,
+            score_updated_at: None,
+        };
+    } else {
+        author_state.proposal_id = proposal_id;
+
+        // Update timestamps
+        author_state.author = ctx.accounts.author.key();
+        author_state.latest_proposal_submit_time = Some(clock.unix_timestamp);
+    }
 
     Ok(())
 }

@@ -1,23 +1,15 @@
 use crate::{CLUSTER_STORAGE, IDL_RAW_DATA};
-use borsh::{BorshDeserialize, BorshSerialize};
+use anchor_lang::declare_program;
 use dioxus::prelude::*;
 use partial_idl_parser::AnchorIdlPartialData;
+use solana_program::borsh::try_from_slice_unchecked;
 use solana_sdk::pubkey::Pubkey;
 use std::str::FromStr;
 use wasm_client_solana::SolanaRpcClient;
 
-#[derive(BorshSerialize, BorshDeserialize, Clone, Debug)]
-pub struct Proposal {
-    pub author: Pubkey,
-    pub evidence: String,
-    pub proposal_submit_time: i64,
-    pub proposal_stake: u64,
-    pub stake_released: bool,
-    pub final_score: Option<u64>,
-    pub score_updated_at: Option<i64>,
-    pub reward_released: bool,
-    pub bump: u8,
-}
+declare_program!(symbiosky_contract);
+
+use symbiosky_contract::accounts::{AuthorState, Proposal};
 
 #[derive(Props, PartialEq, Clone)]
 pub struct ProposalProps {
@@ -68,7 +60,11 @@ pub fn ProposalDetails(props: ProposalProps) -> Element {
 
                 // ---- PDA ----
                 let (pda, _) = Pubkey::find_program_address(
-                    &[b"proposal", author_pk.as_ref(), &proposal_id.to_le_bytes()],
+                    &[
+                        b"proposal",
+                        author_pk.as_ref(),
+                        &proposal_id.to_le_bytes().as_ref(),
+                    ],
                     &program_id,
                 );
 
@@ -79,9 +75,13 @@ pub fn ProposalDetails(props: ProposalProps) -> Element {
                     .await
                     .map_err(|e| e.to_string())?;
 
-                let data = &data[8..]; // skip discriminator
+                let proposal_data = &data[8..]; // skip discriminator
+                                                // info!("Proposal: {:#?}", data);
 
-                Proposal::try_from_slice(data).map_err(|e| format!("Decode failed: {e}"))
+                let proposal_state = try_from_slice_unchecked::<Proposal>(proposal_data)
+                    .map_err(|e| format!("Decode failed: {e}"));
+
+                proposal_state
             }
         })
     };

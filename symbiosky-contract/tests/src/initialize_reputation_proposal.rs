@@ -1,6 +1,6 @@
 use partial_idl_parser::AnchorIdlPartialData;
 use partial_idl_parser::{get_idl, idl_custom_path};
-use symbiosky_contract::state::reputation_proposal_state::AuthorState;
+use symbiosky_contract::state::reputation_proposal_state::{AuthorState, Proposal};
 use symbiosky_contract::{
     INITIAL_SUPPLY, MINT_DECIMALS, REPUTATION_STAKE, SEED_CONFIG_ACCOUNT, SEED_MINT_ACCOUNT,
 };
@@ -265,6 +265,25 @@ fn test_initialize_proposal_handler() {
     println!(
         "Proposal ID: {:?}, proposal_submit_time {:?}, last_final_score {:?}, score_updated_at {:?}",
         author_state.proposal_id, author_state.latest_proposal_submit_time, author_state.final_score, author_state.score_updated_at
+    );
+
+    // --- Deserialize and print Proposal state ---
+    let proposal_acc = svm.get_account(&proposal_pda).unwrap();
+    let proposal_data = &proposal_acc.data[8..]; // skip discriminator
+
+    let proposal_state = try_from_slice_unchecked::<Proposal>(proposal_data).unwrap();
+
+    println!(
+        "\n=== Proposal State ===\nAuthor: {}\nEvidence: {}\nSubmit Time: {}\nStake: {}\nStake Released: {}\nFinal Score: {:?}\nScore Updated At: {:?}\nReward Released: {}\nBump: {}",
+        proposal_state.author,
+        proposal_state.evidence,
+        proposal_state.proposal_submit_time,
+        proposal_state.proposal_stake,
+        proposal_state.stake_released,
+        proposal_state.final_score,
+        proposal_state.score_updated_at,
+        proposal_state.reward_released,
+        proposal_state.bump,
     );
 
     println!("✅ Proposal initialized successfully!");
