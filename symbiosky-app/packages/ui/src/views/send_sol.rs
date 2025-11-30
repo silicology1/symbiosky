@@ -23,7 +23,7 @@ pub fn SendSol(show_send_modal: Signal<bool>) -> Element {
                 div { class: "flex flex-col w-[90%] sm:w-[80%] md:w-[70%] min-h-64 max-h-[60%] lg:w-[90%] max-w-screen-sm justify-start items-center bg-white dark:bg-[#0b0414] rounded-3xl",
                     div { class: "flex w-full justify-end items-center p-5",
                         button {
-                            onclick:move|_|{show_send_modal.set(false)},
+                            onclick: move |_| { show_send_modal.set(false) },
                             class: "wallet-adapter-modal-button-close w-[30px] items-center justify-center",
                             "data-dioxus-id": "65",
                             svg {
@@ -42,15 +42,17 @@ pub fn SendSol(show_send_modal: Signal<bool>) -> Element {
                     }
                     div { class: "overflow-y-scroll max-h-[90%] w-full mb-5 items-center justify-center flex flex-col",
                         div { class: "flex text-true-blue dark:text-white w-full items-center justify-center",
-                            span{class:"w-[30px] flex mb-10 mr-2",{SendSvg()}}
-                            span{class:"flex mb-10 mr-2 text-3xl","Send Lamports"}
+                            span { class: "w-[30px] flex mb-10 mr-2", {SendSvg()} }
+                            span { class: "flex mb-10 mr-2 text-3xl", "Send Lamports" }
                         }
                         div { class: "flex flex-col w-3/5 mt-2 rounded-3x",
                             div { class: "flex w-full items-center rounded-xl p-1 bg-transparent",
-                                div { class: "shrink-0 select-none text-base text-true-blue dark:text-white sm:text-sm/6 mb-10","SOL" }
+                                div { class: "shrink-0 select-none text-base text-true-blue dark:text-white sm:text-sm/6 mb-10",
+                                    "SOL"
+                                }
                                 input {
                                     oninput: move |event| {
-                                        if let Ok(data) = event.data.value().as_str().parse::<u64>(){
+                                        if let Ok(data) = event.data.value().as_str().parse::<u64>() {
                                             lamports.set(data);
                                         }
                                     },
@@ -63,7 +65,9 @@ pub fn SendSol(show_send_modal: Signal<bool>) -> Element {
                                 }
                             }
                             div { class: "flex items-center rounded-xl p-1 bg-transparent",
-                                div { class: "shrink-0 select-none text-base text-gray-500 sm:text-sm/6", span {class:"flex w-[20px]", {UserSvg()}  } }
+                                div { class: "shrink-0 select-none text-base text-gray-500 sm:text-sm/6",
+                                    span { class: "flex w-[20px]", {UserSvg()} }
+                                }
                                 input {
                                     oninput: move |event| {
                                         let data = event.data.value();
@@ -79,33 +83,38 @@ pub fn SendSol(show_send_modal: Signal<bool>) -> Element {
                             }
                         }
                         div { class: "flex w-full items-center justify-center mt-4",
-                            button {disabled:*loading.read() && address.read().is_none(),
-                                onclick:move|_|{
+                            button {
+                                disabled: *loading.read() && address.read().is_none(),
+                                onclick: move |_| {
                                     spawn(async move {
                                         loading.set(true);
 
-                                        if let Err(error) = send_sol_req(&address.read().as_ref().cloned().unwrap_or_default(),
-                                            *lamports.read(),
-                                            public_key_bytes
-                                        ).await {
-                                            GLOBAL_MESSAGE.write().push_back(
-                                                NotificationInfo::error(format!("SEND SOL ERROR: {:?}", error))
-                                            );
-                                        }
+                                        if let Err(error) = send_sol_req(
 
+                                                &address.read().as_ref().cloned().unwrap_or_default(),
+                                                *lamports.read(),
+                                                public_key_bytes,
+                                            )
+                                            .await
+                                        {
+                                            GLOBAL_MESSAGE
+                                                .write()
+                                                .push_back(
+                                                    NotificationInfo::error(format!("SEND SOL ERROR: {:?}", error)),
+                                                );
+                                        }
                                         loading.set(false);
                                         show_send_modal.set(false);
-
                                         GLOBAL_MESSAGE.write().push_back(NotificationInfo::new("Sent"));
-
                                         show_send_modal.set(false);
                                     });
                                 },
-                                class:if *loading.read() {""}else{"bg-true-blue hover:bg-cobalt-blue"},
-                                class:"flex text-sm mb-10  text-white text-black px-4 py-1 items-center justify-center rounded-full",
+                                class: if *loading.read() { "" } else { "bg-true-blue hover:bg-cobalt-blue" },
+                                class: "flex text-sm mb-10  text-white text-black px-4 py-1 items-center justify-center rounded-full",
                                 if *loading.read() {
-                                    {Loader()} span {class:"text-true-blue", "Sending SOL..."}
-                                }else {
+                                    {Loader()}
+                                    span { class: "text-true-blue", "Sending SOL..." }
+                                } else {
                                     "SEND SOL"
                                 }
                             }

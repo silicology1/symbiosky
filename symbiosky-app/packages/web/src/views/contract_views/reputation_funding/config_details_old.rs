@@ -150,8 +150,7 @@ pub fn ConfigDetails() -> Element {
                             "{cfg.conviction_vote_duration} sec → {sec_to_days(cfg.conviction_vote_duration)} days"
                         }
                     }
-                
-                // Bumps
+                                // Bumps
                 // div { class: "p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow",
                 //     h3 { class: "font-semibold dark:text-white", "Bump Seeds" }
                 //     p { class: "text-gray-700 dark:text-gray-300", "Config bump: {cfg.bump}" }

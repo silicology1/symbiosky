@@ -43,10 +43,15 @@ pub fn Airdrop(show_airdrop_modal: Signal<bool>) -> Element {
                         }
                     }
                     div { class: "overflow-y-scroll max-h-[90%] w-full mb-5 items-center justify-center flex flex-col",
-                        div { class: "flex w-full items-center justify-center text-2xl", span{class:"w-[50px] mr-2",{AirdropSvg()}} "Request Airdrop" }
+                        div { class: "flex w-full items-center justify-center text-2xl",
+                            span { class: "w-[50px] mr-2", {AirdropSvg()} }
+                            "Request Airdrop"
+                        }
                         div { class: "mt-2 rounded-3x",
                             div { class: "flex items-center rounded-xl p-1 bg-transparent",
-                                div { class: "shrink-0 select-none text-base text-gray-500 sm:text-sm/6","SOL" }
+                                div { class: "shrink-0 select-none text-base text-gray-500 sm:text-sm/6",
+                                    "SOL"
+                                }
                                 input {
                                     oninput: move |event| {
                                         let data = event.data.value().as_str().parse::<u64>().unwrap_or(1);
@@ -63,30 +68,36 @@ pub fn Airdrop(show_airdrop_modal: Signal<bool>) -> Element {
                             }
                         }
                         div { class: "flex-w-full items-center justify-center mt-4",
-                            button {disabled:*loading.read(),
-                                onclick:move|_|{
+                            button {
+                                disabled: *loading.read(),
+                                onclick: move |_| {
                                     let address = address.clone();
                                     spawn(async move {
                                         loading.set(true);
 
                                         if request_airdrop(*lamports.read(), &address).await.is_err() {
-                                            GLOBAL_MESSAGE.write().push_back(
-                                                NotificationInfo::error("REQUEST AIRDROP ERROR: You might have reached your daily limit.")
-                                            );
-                                        }else {
-                                            GLOBAL_MESSAGE.write().push_back(
-                                                NotificationInfo::new("REQUESTED AIRDROP")
-                                            );
-                                        }
+                                            GLOBAL_MESSAGE
+                                                .write()
 
+                                                .push_back(
+                                                    NotificationInfo::error(
+                                                        "REQUEST AIRDROP ERROR: You might have reached your daily limit.",
+                                                    ),
+                                                );
+                                        } else {
+                                            GLOBAL_MESSAGE
+                                                .write()
+                                                .push_back(NotificationInfo::new("REQUESTED AIRDROP"));
+                                        }
                                         show_airdrop_modal.set(false);
                                     });
                                 },
-                                class:if *loading.read() {"bg-rich-black"}else{"bg-true-blue hover:bg-cobalt-blue"},
-                                class:"flex text-sm  text-white px-4 py-2 items-center justify-center rounded-full",
+                                class: if *loading.read() { "bg-rich-black" } else { "bg-true-blue hover:bg-cobalt-blue" },
+                                class: "flex text-sm  text-white px-4 py-2 items-center justify-center rounded-full",
                                 if *loading.read() {
-                                    {Loader()} "Requesting Airdrop..."
-                                }else {
+                                    {Loader()}
+                                    "Requesting Airdrop..."
+                                } else {
                                     "REQUEST AIRDROP"
                                 }
                             }

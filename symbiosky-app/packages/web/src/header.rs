@@ -246,7 +246,6 @@ fn NavClusterItem() -> Element {
                     }
                 }
             }
-        
         }
     }
 }

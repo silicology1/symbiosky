@@ -67,16 +67,18 @@ pub fn Accounts() -> Element {
                 ClusterSuccess {
                     address,
                     shortened_address,
-                    public_key_bytes
+                    public_key_bytes,
                 }
             }
         } else if *CLUSTER_NET_STATE.read() == ClusterNetState::Waiting {
-            rsx! {"Loading account info..."}
+            rsx! { "Loading account info..." }
         } else {
-            rsx! {"CLUSTER NETWORK UNREACHABLE"}
+            rsx! { "CLUSTER NETWORK UNREACHABLE" }
         }
     } else {
-        rsx! {ConnectWalletFirst {}}
+        rsx! {
+            ConnectWalletFirst {}
+        }
     }
 }
 
@@ -114,113 +116,130 @@ fn ClusterSuccess(
     });
 
     rsx! {
-        div {class:"flex w-full h-full mt-4 mb-10 flex-col items-center",
-            div {
-                class:"shadow-sm p-5 w-full flex flex-col items-center mb-10 justify-center",
-                div{class:"text-center w-full",
-                    if LOADING.read().is_none(){
-                        span{class:"text-3xl", {ACCOUNT_STATE.read().balance.as_str()} " SOL"}
-                    }else {
-                        span{class:"mr-2", {Loader()}}  span{class:"text-sm","Loading Balance..."}
+        div { class: "flex w-full h-full mt-4 mb-10 flex-col items-center",
+            div { class: "shadow-sm p-5 w-full flex flex-col items-center mb-10 justify-center",
+                div { class: "text-center w-full",
+                    if LOADING.read().is_none() {
+                        span { class: "text-3xl",
+                            {ACCOUNT_STATE.read().balance.as_str()}
+                            " SOL"
+                        }
+                    } else {
+                        span { class: "mr-2", {Loader()} }
+                        span { class: "text-sm", "Loading Balance..." }
                     }
                 }
-                div { class:"flex w-full items-center justify-center",
-                    span {class:"flex w-[20px] mr-1", {WalletSvg()}}
+                div { class: "flex w-full items-center justify-center",
+                    span { class: "flex w-[20px] mr-1", {WalletSvg()} }
                     {link_target_blank(&format_address_url(&address), &shortened_address)}
                 }
-                div {class:"w-full flex gap-4 flex-wrap items-center justify-center",
+                div { class: "w-full flex gap-4 flex-wrap items-center justify-center",
                     if !check_balance() {
                         button {
-                            onclick:move|_|{show_send_modal.set(true)},
-                            class:"flex bg-true-blue items-center justify-center text-sm text-white px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
-                            span{class:"w-[25px] flex mr-1", {SendSvg()}} "Send"
+                            onclick: move |_| { show_send_modal.set(true) },
+                            class: "flex bg-true-blue items-center justify-center text-sm text-white px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
+                            span { class: "w-[25px] flex mr-1", {SendSvg()} }
+                            "Send"
                         }
                     }
                     button {
-                        onclick:move|_|{show_receive_modal.set(true)},
-                        class:"flex bg-true-blue items-center justify-center text-sm text-white px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
-                        span{class:"w-[25px] flex mr-1", {ReceiveSvg()}} "Receive"
+                        onclick: move |_| { show_receive_modal.set(true) },
+                        class: "flex bg-true-blue items-center justify-center text-sm text-white px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
+                        span { class: "w-[25px] flex mr-1", {ReceiveSvg()} }
+                        "Receive"
                     }
-                    if CLUSTER_STORAGE.read().active_cluster().cluster() != Cluster::MainNet{
+                    if CLUSTER_STORAGE.read().active_cluster().cluster() != Cluster::MainNet {
                         button {
-                            onclick:move|_|{show_airdrop_modal.set(true)},
-                            class:"flex bg-true-blue items-center justify-center text-sm text-white px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
-                            span{class:"w-[25px] flex mr-1", {AirdropSvg()}} "Airdrop"
+                            onclick: move |_| { show_airdrop_modal.set(true) },
+                            class: "flex bg-true-blue items-center justify-center text-sm text-white px-5 py-2 mt-5 rounded-full hover:bg-cobalt-blue",
+                            span { class: "w-[25px] flex mr-1", {AirdropSvg()} }
+                            "Airdrop"
                         }
                     }
-                    button{
-                        onclick:move|_|{
+                    button {
+                        onclick: move |_| {
                             let address = address.clone();
                             spawn(async move {
                                 refreshing.set(true);
-                                fetch_account_state(Some("REFRESHED ACCOUNTS"), Some("REFRESH ERROR"), &address).await ;
+                                fetch_account_state(
+
+                                        Some("REFRESHED ACCOUNTS"),
+                                        Some("REFRESH ERROR"),
+                                        &address,
+                                    )
+                                    .await;
                                 refreshing.set(false);
                             });
-
                         },
-                        disabled:*refreshing.read(),
-                        class:if *refreshing.read(){"dark:bg-rich-black bg-white"} else {"bg-true-blue hover:bg-cobalt-blue"},
-                        class:"flex items-center text-sm text-white px-5 py-2 mt-5 rounded-full",
-                        span{class:"w-[25px] flex mr-1", {WalletSvg()}} if *refreshing.read() {
+                        disabled: *refreshing.read(),
+                        class: if *refreshing.read() { "dark:bg-rich-black bg-white" } else { "bg-true-blue hover:bg-cobalt-blue" },
+                        class: "flex items-center text-sm text-white px-5 py-2 mt-5 rounded-full",
+                        span { class: "w-[25px] flex mr-1", {WalletSvg()} }
+                        if *refreshing.read() {
                             {Loader()}
-                        }else {"Refresh"}
+                        } else {
+                            "Refresh"
+                        }
                     }
                 }
             }
-            div { class:"flex flex-col flex-wrap w-full mt-5 text-2xl items-center justify-center",
-                div{class:"flex items-center text-true-blue dark:text-white justify-center",
-                    span{class:"w-[30px] mr-1", {AtaSvg()}}
+            div { class: "flex flex-col flex-wrap w-full mt-5 text-2xl items-center justify-center",
+                div { class: "flex items-center text-true-blue dark:text-white justify-center",
+                    span { class: "w-[30px] mr-1", {AtaSvg()} }
 
-                    if LOADING.read().is_none(){
-                        if ACCOUNT_STATE.read().token_accounts_is_empty(){
-                            span{class:"text-sm", "No Token Accounts Found" }
-                        }else {
+                    if LOADING.read().is_none() {
+                        if ACCOUNT_STATE.read().token_accounts_is_empty() {
+                            span { class: "text-sm", "No Token Accounts Found" }
+                        } else {
                             "Token Accounts"
                         }
-                    }
-                    else {
-                        span{class:"mr-2", {Loader()}} "Loading Token Accounts..."
+                    } else {
+                        span { class: "mr-2", {Loader()} }
+                        "Loading Token Accounts..."
                     }
                 }
 
                 for token_account in ACCOUNT_STATE.read().token_accounts() {
-                    TokenAccountCard{
+                    TokenAccountCard {
                         mint: token_account.mint(),
                         ata_address: token_account.ata_address(),
                         token_balance: token_account.balance(),
-                        state: token_account.state()
+                        state: token_account.state(),
                     }
                 }
             }
-            div { class:"flex flex-col flex-wrap w-full mt-5 text-2xl items-center justify-center",
-                div{class:"flex mb-5 items-center text-true-blue dark:text-white justify-center",
-                    span{class:"w-[30px] mr-1", {SignatureSvg()}}
+            div { class: "flex flex-col flex-wrap w-full mt-5 text-2xl items-center justify-center",
+                div { class: "flex mb-5 items-center text-true-blue dark:text-white justify-center",
+                    span { class: "w-[30px] mr-1", {SignatureSvg()} }
                     if LOADING.read().is_none() {
-                        if ACCOUNT_STATE.read().transactions_is_empty(){
-                            span{class:"text-sm", "No Transactions Found"}
-                        }else {
+                        if ACCOUNT_STATE.read().transactions_is_empty() {
+                            span { class: "text-sm", "No Transactions Found" }
+                        } else {
                             "Transactions"
                         }
-                    }else {
-                        span{class:"mr-2", {Loader()}} "Loading Transactions..."
+                    } else {
+                        span { class: "mr-2", {Loader()} }
+                        "Loading Transactions..."
                     }
                 }
-                div { class:"flex w-full gap-4 flex-wrap items-center justify-center",
+                div { class: "flex w-full gap-4 flex-wrap items-center justify-center",
                     for tx in ACCOUNT_STATE.read().transactions() {
                         TxCard {
                             tx: tx.signature.clone(),
                             timestamp: tx.block_time,
                             state: tx.confirmation_status.clone(),
-                            succeeded: tx.err.is_none(), address: &address}
+                            succeeded: tx.err.is_none(),
+                            address: &address,
+                        }
                     }
                 }
             }
         }
 
-        SendSol{show_send_modal}
-        ReceiveSol{show_receive_modal}
-        if CLUSTER_STORAGE.read().active_cluster().cluster() != Cluster::MainNet{
-            Airdrop{show_airdrop_modal}
+        SendSol { show_send_modal }
+        ReceiveSol { show_receive_modal }
+        if CLUSTER_STORAGE.read().active_cluster().cluster() != Cluster::MainNet {
+            Airdrop { show_airdrop_modal }
         }
     }
 }
@@ -246,15 +265,13 @@ fn TokenAccountCard(
 
     rsx! {
         div { class: "flex flex-col items-start p-4 w-[250px] m-5 rounded-lg bg-true-blue",
-            div {class:"flex w-full items-center",
-                span{class:"w-[28px] pr-2", {cluster_image()}}
-                h5 { class: "flex text-2xl",
-                    {cluster_name}
-                }
+            div { class: "flex w-full items-center",
+                span { class: "w-[28px] pr-2", {cluster_image()} }
+                h5 { class: "flex text-2xl", {cluster_name} }
             }
             div { class: "flex flex-col w-full",
                 div { class: "flex w-full items-start flex-col mt-2.5",
-                    div {class:"w-full justify-between  flex",
+                    div { class: "w-full justify-between  flex",
                         div { class: "bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-blue-200 dark:text-blue-800",
                             {cluster.chain()}
                         }
@@ -265,24 +282,28 @@ fn TokenAccountCard(
 
                     div { class: "text-black text-lg dark:text-white mt-2 w-full flex items-start justify-between",
 
-                        div {class:"flex items-center",
-                            div{class:"w-1/5", {MintSvg()} }
-                            div{class:"w-4/5 flex text-sm pl-2", {link_target_blank(&format_address_url(&mint), &shortened_mint_address) } }
+                        div { class: "flex items-center",
+                            div { class: "w-1/5", {MintSvg()} }
+                            div { class: "w-4/5 flex text-sm pl-2",
+                                {link_target_blank(&format_address_url(&mint), &shortened_mint_address)}
+                            }
                         }
                     }
 
                     div { class: "text-black text-lg dark:text-white mt-2 w-full flex items-start justify-between",
 
-                        div {class:"flex items-center",
-                            div{class:"w-1/5", {AtaSvg()} }
-                            div{class:"w-4/5 flex text-sm pl-2", {link_target_blank(&format_address_url(&ata_address), &shortened_ata_address) } }
+                        div { class: "flex items-center",
+                            div { class: "w-1/5", {AtaSvg()} }
+                            div { class: "w-4/5 flex text-sm pl-2",
+                                {link_target_blank(&format_address_url(&ata_address), &shortened_ata_address)}
+                            }
                         }
                     }
 
                     div { class: "text-black text-lg dark:text-white mt-2 w-full flex flex-col items-start justify-between",
-                        div {class:"flex items-center",
-                             div{class:"w-2/5", {BalanceSvg()} }
-                             div{class:"w-3/5 flex text-[12px] p-1", {token_balance} }
+                        div { class: "flex items-center",
+                            div { class: "w-2/5", {BalanceSvg()} }
+                            div { class: "w-3/5 flex text-[12px] p-1", {token_balance} }
                         }
                     }
                 }
@@ -316,15 +337,13 @@ fn TxCard(
 
     rsx! {
         div { class: "flex rounded-lg flex-col items-start p-5 w-[250px] bg-true-blue",
-            div {class:"flex items-center",
-                span{class:"w-[28px] pr-2", {cluster_image()}}
-                h5 { class: "text-2xl font-semibold tracking-tight",
-                    {cluster_name}
-                }
+            div { class: "flex items-center",
+                span { class: "w-[28px] pr-2", {cluster_image()} }
+                h5 { class: "text-2xl font-semibold tracking-tight", {cluster_name} }
             }
             div { class: "flex flex-col w-full",
                 div { class: "flex w-full items-start flex-col mt-2.5",
-                    div {class:"w-full justify-between items-start  flex",
+                    div { class: "w-full justify-between items-start  flex",
                         div { class: "flex bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-blue-200 dark:text-blue-800",
                             {cluster.chain()}
                         }
@@ -336,20 +355,22 @@ fn TxCard(
                     }
 
                     div { class: "text-black text-lg dark:text-white mt-2 w-full flex items-start justify-between",
-                        div {class:"flex items-center",
+                        div { class: "flex items-center",
                             span { class: "w-[20px]", {UserSvg()} }
                             span { class: "flex text-sm pl-2",
-                            {link_target_blank(&format_address_url(&address), &shortened_address)}
+                                {link_target_blank(&format_address_url(&address), &shortened_address)}
                             }
                         }
                     }
 
                     div { class: "text-black text-lg dark:text-white mt-2 w-full flex items-start justify-between",
 
-                        div {class:"flex items-center",
+                        div { class: "flex items-center",
                             span { class: "w-[20px]", {SignatureSvg()} }
-                            span { class: "flex text-sm pl-2", {link_target_blank(&format_tx_url(&tx), &shortened_tx) } }
-                            div {class:"flex items-center",
+                            span { class: "flex text-sm pl-2",
+                                {link_target_blank(&format_tx_url(&tx), &shortened_tx)}
+                            }
+                            div { class: "flex items-center",
                                 span { class: "ml-2 w-[15px]", {succeeded} }
                             }
                         }
@@ -357,7 +378,7 @@ fn TxCard(
 
                     if let Some(timestamp) = timestamp {
                         div { class: "text-black text-lg dark:text-white mt-2 w-full flex flex-col items-start justify-between",
-                            div {class:"flex items-center",
+                            div { class: "flex items-center",
                                 span { class: "w-[30px]", {TimestampSvg()} }
                                 span { class: "flex text-[12px] p-1", {format_timestamp(timestamp)} }
                             }

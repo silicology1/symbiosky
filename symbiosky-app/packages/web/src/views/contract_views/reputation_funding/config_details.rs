@@ -76,24 +76,20 @@ pub fn ConfigDetails() -> Element {
     rsx! {
         div { class: "p-6 max-w-2xl mx-auto space-y-4",
 
-            div { class: "text-2xl font-semibold mb-4 dark:text-white",
-                "Configuration Details"
-            }
+            div { class: "text-2xl font-semibold mb-4 dark:text-white", "Configuration Details" }
 
             // 🔄 Refresh button
             button {
                 class: "px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg",
                 onclick: move |_| {
-                    config_resource.restart();   // 🔥 Force re-fetch
+                    config_resource.restart(); // 🔥 Force re-fetch
                 },
                 "Refresh"
             }
 
             // ⏳ Loading state
             if config_state.is_none() {
-                div { class: "text-gray-600 dark:text-gray-300 animate-pulse",
-                    "Loading config..."
-                }
+                div { class: "text-gray-600 dark:text-gray-300 animate-pulse", "Loading config..." }
             }
 
             // 🔥 Loaded (Some)
@@ -102,46 +98,54 @@ pub fn ConfigDetails() -> Element {
                     Ok(cfg) => rsx! {
                         div { class: "grid gap-4",
 
-                            // Authority
+                        // Authority
+
+                        // Mint account
+        
+
+                            // Reputation score expiration
+
+                            // Reputation stake
+
+                            // Conviction Lock Duration
+
+                            // Conviction Vote Duration
+
+                            // ❌ Error view
+
                             div { class: "p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow",
+        
+        
+        
+
+        
+        
+
                                 h3 { class: "font-semibold dark:text-white", "Authority" }
                                 p { class: "text-gray-700 dark:text-gray-300 break-all", "{cfg.authority}" }
                             }
-
-                            // Mint account
                             div { class: "p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow",
                                 h3 { class: "font-semibold dark:text-white", "Mint Account" }
                                 p { class: "text-gray-700 dark:text-gray-300 break-all", "{cfg.mint_account}" }
                             }
-
-                            // Reputation score expiration
                             div { class: "p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow",
                                 h3 { class: "font-semibold dark:text-white", "Reputation Score Expiration" }
                                 p { class: "text-gray-700 dark:text-gray-300",
                                     "{cfg.reputation_score_expiration} sec → {sec_to_days(cfg.reputation_score_expiration)} days"
                                 }
                             }
-
-                            // Reputation stake
                             div { class: "p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow",
                                 h3 { class: "font-semibold dark:text-white", "Reputation Stake (uSYSKY)" }
                                 p { class: "text-gray-700 dark:text-gray-300", "{cfg.reputation_stake}" }
-
                                 h3 { class: "font-semibold dark:text-white", "Reputation Stake (SYSKY)" }
-                                p { class: "text-gray-700 dark:text-gray-300",
-                                    "{format_sysky(cfg.reputation_stake, 9)}"
-                                }
+                                p { class: "text-gray-700 dark:text-gray-300", "{format_sysky(cfg.reputation_stake, 9)}" }
                             }
-
-                            // Conviction Lock Duration
                             div { class: "p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow",
                                 h3 { class: "font-semibold dark:text-white", "Conviction Lock Duration" }
                                 p { class: "text-gray-700 dark:text-gray-300",
                                     "{cfg.conviction_lock_duration} sec → {sec_to_days(cfg.conviction_lock_duration)} days"
                                 }
                             }
-
-                            // Conviction Vote Duration
                             div { class: "p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow",
                                 h3 { class: "font-semibold dark:text-white", "Conviction Vote Duration" }
                                 p { class: "text-gray-700 dark:text-gray-300",
@@ -150,13 +154,11 @@ pub fn ConfigDetails() -> Element {
                             }
                         }
                     },
-
-                    // ❌ Error view
                     Err(err) => rsx! {
                         div { class: "bg-red-200 dark:bg-red-800 text-red-700 dark:text-red-200 p-4 rounded-lg",
                             "Error: {err}"
                         }
-                    }
+                    },
                 }
             }
         }

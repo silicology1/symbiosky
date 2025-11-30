@@ -254,7 +254,6 @@ pub fn FeedView(handle: String) -> Element {
                                 li { class: "rounded-2xl border border-gray-300 dark:border-gray-700 p-5 shadow-sm bg-white dark:bg-gray-800 transition-all duration-200 hover:shadow-lg space-y-4",
 
         
-        
                                     div { class: "flex items-center gap-3",
                                         div { class: "flex flex-col",
                                             p { class: "font-semibold text-lg",

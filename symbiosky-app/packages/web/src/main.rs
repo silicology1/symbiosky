@@ -30,10 +30,17 @@ pub(crate) use fetch_util::*;
 mod app;
 pub(crate) use app::*;
 
+// pub(crate) const IDL_RAW_DATA: &str = idl_custom_path!(concat!(
+//     env!("CARGO_WORKSPACE_DIR"),
+//     "../symbiosky-contract/",
+//     "target/idl/",
+//     "symbiosky_contract.json"
+// ));
+
 pub(crate) const IDL_RAW_DATA: &str = idl_custom_path!(concat!(
     env!("CARGO_WORKSPACE_DIR"),
-    "../symbiosky-contract/",
-    "target/idl/",
+    "packages/web/",
+    "idls/",
     "symbiosky_contract.json"
 ));
 

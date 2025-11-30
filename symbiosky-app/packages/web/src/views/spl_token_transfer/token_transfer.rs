@@ -230,14 +230,14 @@ pub fn TokenTransfer() -> Element {
                         class: "w-full p-2 rounded-lg dark:bg-gray-700 dark:text-white",
                         placeholder: "Receiver address",
                         value: "{receiver()}",
-                        oninput: move |evt| receiver.set(evt.value())
+                        oninput: move |evt| receiver.set(evt.value()),
                     }
 
                     input {
                         class: "w-full p-2 rounded-lg dark:bg-gray-700 dark:text-white",
                         placeholder: "Amount (SYSKY)",
                         value: "{amount()}",
-                        oninput: move |evt| amount.set(evt.value())
+                        oninput: move |evt| amount.set(evt.value()),
                     }
 
                     button {
@@ -249,13 +249,7 @@ pub fn TokenTransfer() -> Element {
                             let mint = mint;
 
                             spawn(async move {
-                                perform_transfer_wallet(
-                                    mint,
-                                    recv,
-                                    amt,
-                                    status_msg,
-                                    signature,
-                                ).await;
+                                perform_transfer_wallet(mint, recv, amt, status_msg, signature).await;
                             });
                         },
                         "Transfer"

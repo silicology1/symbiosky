@@ -21,7 +21,7 @@ pub fn ReceiveSol(show_receive_modal: Signal<bool>) -> Element {
         qr
     } else {
         rsx! {
-            div { class:"text-black dark:text-white", }
+            div { class: "text-black dark:text-white" }
         }
     };
 
@@ -29,12 +29,11 @@ pub fn ReceiveSol(show_receive_modal: Signal<bool>) -> Element {
 
     if *show_receive_modal.read() {
         rsx! {
-            div {
-                class: "fixed overflow-y-hidden min-h-screen z-10 flex flex-col w-full bg-[rgba(0,0,0,0.6)] justify-center items-center text-black dark:text-white",
+            div { class: "fixed overflow-y-hidden min-h-screen z-10 flex flex-col w-full bg-[rgba(0,0,0,0.6)] justify-center items-center text-black dark:text-white",
                 div { class: "flex flex-col w-[90%] sm:w-[80%] md:w-[70%] min-h-64 lg:w-[90%] max-w-screen-sm justify-start items-center bg-white dark:bg-[#0b0414] rounded-3xl",
                     div { class: "flex w-full justify-end items-center p-5",
                         button {
-                            onclick:move|_|{show_receive_modal.set(false)},
+                            onclick: move |_| { show_receive_modal.set(false) },
                             class: "wallet-adapter-modal-button-close w-[30px] items-center justify-center",
                             "data-dioxus-id": "65",
                             svg {
@@ -52,25 +51,37 @@ pub fn ReceiveSol(show_receive_modal: Signal<bool>) -> Element {
                         }
                     }
                     div { class: "overflow-y-scroll w-full mb-5 items-center justify-center flex flex-col",
-                        div { class: "flex w-full items-center justify-center text-2xl", span{class:"w-[30px] mr-2",{ReceiveSvg()}} "Receive SOL" }
-                        div{class:"mb-2 mt-5 rounded-full bg-true-blue hover:bg-cobalt-blue cursor-pointer",
-                            onclick:move|_| {
+                        div { class: "flex w-full items-center justify-center text-2xl",
+                            span { class: "w-[30px] mr-2", {ReceiveSvg()} }
+                            "Receive SOL"
+                        }
+                        div {
+                            class: "mb-2 mt-5 rounded-full bg-true-blue hover:bg-cobalt-blue cursor-pointer",
+                            onclick: move |_| {
                                 let address_inner = address_inner.clone();
 
                                 spawn(async move {
                                     if let Err(error) = copied_address(&address_inner).await {
-                                        GLOBAL_MESSAGE.write().push_back(NotificationInfo::error(format!("COPY ERROR: {:?}", error)));
+                                        GLOBAL_MESSAGE
+                                            .write()
+                                            .push_back(
+                                                NotificationInfo::error(format!("COPY ERROR: {:?}", error)),
+                                            );
                                     } else {
-                                        GLOBAL_MESSAGE.write().push_back(NotificationInfo::new("Copied to clipboard"));
+                                        GLOBAL_MESSAGE
+                                            .write()
+                                            .push_back(NotificationInfo::new("Copied to clipboard"));
                                     }
                                 });
                             },
-                            div { class:"flex justify-left items-center px-2 py-1 text-white rounded-full ",
-                                span {class:"flex p-2 w-[30px]", {CopySvg()} }
+                            div { class: "flex justify-left items-center px-2 py-1 text-white rounded-full ",
+                                span { class: "flex p-2 w-[30px]", {CopySvg()} }
                                 span { {shortened_address} }
                             }
                         }
-                        div{class:"w-[200px] rounded-xl flex mt-5 mb-5 bg-white", {qrcode}}
+                        div { class: "w-[200px] rounded-xl flex mt-5 mb-5 bg-white",
+                            {qrcode}
+                        }
                     }
                 }
             }

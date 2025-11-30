@@ -77,9 +77,7 @@ pub fn Dashboard() -> Element {
             }
 
             div { id: "token-transfer-view",
-                Link {
-                    to: Route::TokenTransfer {
-                    },
+                Link { to: Route::TokenTransfer {},
                     p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
                         "💰 Token Transfer"
                     }
@@ -88,15 +86,12 @@ pub fn Dashboard() -> Element {
 
 
             div { id: "proposal-details-view",
-                Link {
-                    to: Route::ProposalDetailsViewForm {
-                    },
+                Link { to: Route::ProposalDetailsViewForm {},
                     p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
                         "Proposal Details"
                     }
                 }
             }
-
         }
     }
 }

@@ -178,7 +178,7 @@ pub fn ConvictionVote(props: ConvictionVoteProps) -> Element {
                                         );
                                 }
                                 Ok(blockhash) => {
-                                    let mut tx = Transaction::new_with_payer(&[ix], Some(&author));
+                                    let mut tx = Transaction::new_with_payer(&[ix], Some(&voter));
                                     tx.message.recent_blockhash = blockhash;
                                     let tx_bytes = bincode::serialize(&tx).unwrap();
                                     let cluster = CLUSTER_STORAGE.read().active_cluster().cluster();

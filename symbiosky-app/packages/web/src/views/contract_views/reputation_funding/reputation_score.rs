@@ -9,6 +9,7 @@ use solana_sdk::{
     instruction::AccountMeta, instruction::Instruction, pubkey::Pubkey, transaction::Transaction,
 };
 use wallet_adapter::{SendOptions, Utils};
+use wasm_client_solana::SolanaRpcClient;
 
 use crate::common::constants::{SEED_CONFIG_ACCOUNT, SEED_MINT_ACCOUNT};
 use spl_associated_token_account::get_associated_token_address;
@@ -17,6 +18,8 @@ use crate::{
     fetch_parser::get_blockhash, NotificationInfo, SignTxSvg, ACTIVE_CONNECTION, CLUSTER_STORAGE,
     GLOBAL_MESSAGE, IDL_RAW_DATA, WALLET_ADAPTER,
 };
+use solana_message::{Message, VersionedMessage};
+use solana_transaction::versioned::VersionedTransaction;
 
 use solana_sdk::system_program;
 use spl_token::ID as TOKEN_PROGRAM_ID;
@@ -152,10 +155,72 @@ pub fn ReputationScore(props: ReputationScoreProps) -> Element {
                                         );
                                 }
                                 Ok(blockhash) => {
-                                    let mut tx = Transaction::new_with_payer(&[ix], Some(&score_finder));
+                                    let mut tx = Transaction::new_with_payer(&[ix.clone()], Some(&score_finder));
                                     tx.message.recent_blockhash = blockhash;
-                                    let tx_bytes = bincode::serialize(&tx).unwrap();
                                     let cluster = CLUSTER_STORAGE.read().active_cluster().cluster();
+                                    let url = CLUSTER_STORAGE
+                                        .read()
+                                        .active_cluster()
+                                        .endpoint()
+                                        .to_string();
+
+
+                                    // ---------------------------------------------
+                                    // 🧪 1) SIMULATE BEFORE SENDING (shows Anchor errors!)
+                                    // ---------------------------------------------
+                                    let rpc = SolanaRpcClient::new(&url);
+                                    let msg_sim = Message::new_with_blockhash(&[ix.clone()], Some(&score_finder), &blockhash);
+                                    let vmsg = VersionedMessage::Legacy(msg_sim);
+
+                                    // IMPORTANT: VersionedTransaction MUST have the same number of signatures as required by the message
+                                    // For simulation, we add fake signatures
+                                    let required_signatures = 1; // only payer signs
+                                    let fake_sigs = vec![
+                                        solana_sdk::signature::Signature::default();
+                                        required_signatures
+                                    ];
+
+                                    // Construct simulation transaction
+                                    let sim_vtx = VersionedTransaction {
+                                        message: vmsg,
+                                        signatures: fake_sigs,
+                                    };
+                                    match rpc.simulate_transaction(&sim_vtx).await {
+                                        Ok(sim_result) => {
+                                            if let Some(logs) = sim_result.value.logs {
+                                                let mut found_anchor_error = false;
+
+                                                for log in logs {
+                                                    // Show each log in your debug console
+                                                    info!("Sim Log: {}", log);
+
+                                                    if log.contains("AnchorError") || log.contains("custom program error") {
+                                                        found_anchor_error = true;
+
+                                                        GLOBAL_MESSAGE.write().push_back(
+                                                            NotificationInfo::error(format!("Anchor Error: {}", log)),
+                                                        );
+                                                    }
+                                                }
+
+                                                // ❌ If simulation hit an Anchor error = DO NOT sign + DO NOT send
+                                                if found_anchor_error {
+                                                    return;
+                                                }
+                                            }
+                                        }
+                                        Err(sim_err) => {
+                                            GLOBAL_MESSAGE.write().push_back(
+                                                NotificationInfo::error(format!(
+                                                    "Simulation Error: {:?}",
+                                                    sim_err
+                                                )),
+                                            );
+                                            return;
+                                        }
+                                    }
+
+                                    let tx_bytes = bincode::serialize(&tx).unwrap();
                                     let send_options = SendOptions::default();
                                     match WALLET_ADAPTER
                                         .read()
@@ -169,7 +234,8 @@ pub fn ReputationScore(props: ReputationScoreProps) -> Element {
                                                     NotificationInfo::error(
                                                         format!("SIGN MESSAGE ERROR: {error:?}"),
                                                     ),
-                                                )
+                                                );
+                                            info!("SIGN MESSAGE ERROR: {error:?}");
                                         }
                                         Ok(output) => {
                                             let signature_string = Utils::base58_signature(

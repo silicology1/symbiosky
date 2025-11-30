@@ -14,9 +14,7 @@ pub fn ProposalDetailsViewForm() -> Element {
     rsx! {
         div { class: "p-6 max-w-xl mx-auto space-y-6",
 
-            h2 { class: "text-2xl font-semibold dark:text-white",
-                "Lookup Proposal"
-            }
+            h2 { class: "text-2xl font-semibold dark:text-white", "Lookup Proposal" }
 
             // ===========================
             // Form
@@ -27,10 +25,8 @@ pub fn ProposalDetailsViewForm() -> Element {
                     evt.prevent_default();
 
                     // Validate proposal_id
-                    let parsed = proposal_id()
-                        .parse::<u64>()
-                        .ok();
 
+                    let parsed = proposal_id().parse::<u64>().ok();
                     if let Some(valid_id) = parsed {
                         submitted_author.set(Some(author_pubkey()));
                         submitted_prop_id.set(Some(valid_id));
@@ -43,7 +39,7 @@ pub fn ProposalDetailsViewForm() -> Element {
                     input {
                         class: "px-3 py-2 border rounded-lg bg-white dark:bg-gray-900 dark:text-white",
                         value: "{author_pubkey}",
-                        oninput: move |ev| author_pubkey.set(ev.value())
+                        oninput: move |ev| author_pubkey.set(ev.value()),
                     }
                 }
 
@@ -54,7 +50,7 @@ pub fn ProposalDetailsViewForm() -> Element {
                         r#type: "number",
                         class: "px-3 py-2 border rounded-lg bg-white dark:bg-gray-900 dark:text-white",
                         value: "{proposal_id}",
-                        oninput: move |ev| proposal_id.set(ev.value())
+                        oninput: move |ev| proposal_id.set(ev.value()),
                     }
                 }
 
@@ -71,10 +67,7 @@ pub fn ProposalDetailsViewForm() -> Element {
             // ===========================
             if let (Some(a), Some(p)) = (submitted_author(), submitted_prop_id()) {
                 div { class: "mt-8",
-                    ProposalDetails {
-                        proposal_id: p,
-                        author_pubkey: a
-                    }
+                    ProposalDetails { proposal_id: p, author_pubkey: a }
                 }
             }
         }

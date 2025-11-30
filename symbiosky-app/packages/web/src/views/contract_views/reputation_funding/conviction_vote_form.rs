@@ -1,3 +1,4 @@
+use crate::common::constants::MINT_DECIMALS;
 use crate::views::contract_views::reputation_funding::conviction_vote::ConvictionVote;
 use crate::views::contract_views::reputation_funding::score_form::{
     civic_issues_score::CivicIssuesScore, education_score::LongFormEducationScore,
@@ -15,6 +16,7 @@ pub fn ConvictionVoteForm() -> Element {
     let mut score = use_signal(|| 0u8);
     let mut conviction = use_signal(|| 1u8);
     let mut stake_amount = use_signal(|| 0u64);
+    let mut stake_amount_scaled_value = use_signal(|| 0u64);
     let mut selected = use_signal(|| "Journalism".to_string());
 
     let mut parsed_pubkey = use_signal(|| None as Option<Pubkey>);
@@ -223,8 +225,17 @@ pub fn ConvictionVoteForm() -> Element {
                 onclick: move |_| {
                     match Pubkey::from_str(&author()) {
                         Ok(pk) => {
+
+                            // convert stake to base units
+                            let decimals = 10u64.pow(MINT_DECIMALS as u32);
+                            let converted_stake = stake_amount() * decimals;
+
+                            // overwrite the signal so ConvictionVote receives proper scaled value
+                            *stake_amount_scaled_value.write() = converted_stake;
+
                             *parsed_pubkey.write() = Some(pk);
                             *submitted.write() = true;
+
                         }
                         Err(_) => {
                             *author_error.write() = "❌ Invalid Pubkey format".into();
@@ -245,7 +256,7 @@ pub fn ConvictionVoteForm() -> Element {
                             proposal_id: proposal_id(),
                             score: score(),
                             conviction: conviction(),
-                            stake_amount: stake_amount(),
+                            stake_amount: stake_amount_scaled_value(),
                         }
                     }
                 }

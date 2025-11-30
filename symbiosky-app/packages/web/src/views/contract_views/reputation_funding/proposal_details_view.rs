@@ -118,24 +118,22 @@ pub fn ProposalDetails(props: ProposalProps) -> Element {
                     Ok(p) => rsx! {
                         div { class: "space-y-4",
 
-
+        
 
                             div { class: "p-4 bg-gray-100 dark:bg-gray-800 rounded-xl shadow",
+        
 
                                 h3 { class: "font-semibold dark:text-white", "Author" }
                                 p { class: "break-all text-gray-700 dark:text-gray-300", "{p.author}" }
                             }
-
                             div { class: "p-4 bg-gray-100 dark:bg-gray-800 rounded-xl shadow",
                                 h3 { class: "font-semibold dark:text-white", "Evidence" }
                                 p { class: "text-gray-700 dark:text-gray-300", "{p.evidence}" }
                             }
-
                             div { class: "p-4 bg-gray-100 dark:bg-gray-800 rounded-xl shadow",
                                 h3 { class: "font-semibold dark:text-white", "Proposal Stake" }
                                 p { class: "text-gray-700 dark:text-gray-300", "{p.proposal_stake}" }
                             }
-
                             div { class: "p-4 bg-gray-100 dark:bg-gray-800 rounded-xl shadow",
                                 h3 { class: "font-semibold dark:text-white", "Final Score" }
                                 p { class: "text-gray-700 dark:text-gray-300",
