@@ -79,7 +79,7 @@ pub fn Dashboard() -> Element {
             div { id: "token-transfer-view",
                 Link { to: Route::TokenTransfer {},
                     p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
-                        "💰 Token Transfer"
+                        "🔄 Token Transfer"
                     }
                 }
             }
@@ -88,10 +88,29 @@ pub fn Dashboard() -> Element {
             div { id: "proposal-details-view",
                 Link { to: Route::ProposalDetailsViewForm {},
                     p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
-                        "Proposal Details"
+                        "📝 Proposal Details"
                     }
                 }
             }
+
+
+
+            div { id: "author-state-details-view",
+                Link { to: Route::AuthorStateViewForm {},
+                    p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
+                        "👤 Author State Details"
+                    }
+                }
+            }
+
+            div { id: "voter-state-details-view",
+                Link { to: Route::VoterStateViewForm {},
+                    p { class: "flex items-center px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition text-gray-800 dark:text-gray-200",
+                        "🧮 Voter State Details"
+                    }
+                }
+            }
+        
         }
     }
 }

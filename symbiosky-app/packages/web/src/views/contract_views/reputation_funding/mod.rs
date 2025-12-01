@@ -1,3 +1,5 @@
+pub mod author_state_view;
+pub mod author_state_view_form;
 pub mod config_details;
 pub mod conviction_vote;
 pub mod conviction_vote_form;
@@ -13,3 +15,5 @@ pub mod release_conviction_stake_form;
 pub mod reputation_score;
 pub mod reputation_score_form;
 pub mod score_form;
+pub mod voter_state_view;
+pub mod voter_state_view_form;

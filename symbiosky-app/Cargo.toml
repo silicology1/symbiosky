@@ -34,6 +34,7 @@ anchor-lang = { version = "0.31.1"}
 solana-program = "2.3.0"
 solana-transaction = "2.2.3"
 solana-message = "2.4.0"
+chrono = {version = "0.4",features = ["wasm-bindgen"] }
 
 # workspace
 ui = { path = "packages/ui" }

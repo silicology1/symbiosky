@@ -7,13 +7,14 @@ use wallet_adapter::{ConnectionInfo, WalletAdapter};
 
 use crate::views::bsky_views::feed_timeline_view::FeedView;
 use crate::views::contract_views::reputation_funding::{
-    config_details::ConfigDetails, conviction_vote_form::ConvictionVoteForm,
+    author_state_view_form::AuthorStateViewForm, config_details::ConfigDetails,
+    conviction_vote_form::ConvictionVoteForm,
     initialize_config_transaction::InitializeConfigTransaction,
     initialize_proposal_form::InitializeProposalForm,
     proposal_details_view_form::ProposalDetailsViewForm,
     release_author_stake_form::ReleaseAuthorStakeForm,
     release_conviction_stake_form::ReleaseConvictionStakeForm,
-    reputation_score_form::ReputationScoreForm,
+    reputation_score_form::ReputationScoreForm, voter_state_view_form::VoterStateViewForm,
 };
 use crate::views::spl_token_transfer::token_transfer::TokenTransfer;
 
@@ -236,6 +237,10 @@ pub enum Route {
         TokenTransfer(),
         #[route("/proposal-details")]
         ProposalDetailsViewForm(),
+        #[route("/author-state")]
+        AuthorStateViewForm(),
+        #[route("/voter-state")]
+        VoterStateViewForm(),
 
     #[end_layout]
     #[route("/:..route")]

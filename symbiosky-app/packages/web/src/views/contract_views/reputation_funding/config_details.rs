@@ -1,4 +1,5 @@
 use crate::common::constants::SEED_CONFIG_ACCOUNT;
+use crate::common::utility_functions::format_sysky;
 use crate::{CLUSTER_STORAGE, IDL_RAW_DATA};
 use borsh::{BorshDeserialize, BorshSerialize};
 use dioxus::prelude::*;
@@ -17,22 +18,6 @@ pub struct Config {
     pub conviction_vote_duration: i64,
     pub bump: u8,
     pub bump_mint_account: u8,
-}
-
-pub fn format_sysky(amount: u64, decimals: u32) -> String {
-    let factor = 10u64.pow(decimals);
-    let whole = amount / factor;
-    let fractional = amount % factor;
-
-    if fractional == 0 {
-        format!("{whole} SYSKY")
-    } else {
-        format!(
-            "{}.{} SYSKY",
-            whole,
-            format!("{:0width$}", fractional, width = decimals as usize).trim_end_matches('0')
-        )
-    }
 }
 
 #[component]
@@ -101,26 +86,35 @@ pub fn ConfigDetails() -> Element {
                         // Authority
 
                         // Mint account
+
+                        // Reputation score expiration
+
+                        // Reputation stake
+
+                        // Conviction Lock Duration
+
+                        // Conviction Vote Duration
+
+                        // ❌ Error view
+
         
 
-                            // Reputation score expiration
-
-                            // Reputation stake
-
-                            // Conviction Lock Duration
-
-                            // Conviction Vote Duration
-
-                            // ❌ Error view
-
+        
+        
+        
+        
+        
+        
+        
+        
                             div { class: "p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow",
         
         
         
-
         
         
-
+        
+        
                                 h3 { class: "font-semibold dark:text-white", "Authority" }
                                 p { class: "text-gray-700 dark:text-gray-300 break-all", "{cfg.authority}" }
                             }
@@ -138,7 +132,7 @@ pub fn ConfigDetails() -> Element {
                                 h3 { class: "font-semibold dark:text-white", "Reputation Stake (uSYSKY)" }
                                 p { class: "text-gray-700 dark:text-gray-300", "{cfg.reputation_stake}" }
                                 h3 { class: "font-semibold dark:text-white", "Reputation Stake (SYSKY)" }
-                                p { class: "text-gray-700 dark:text-gray-300", "{format_sysky(cfg.reputation_stake, 9)}" }
+                                p { class: "text-gray-700 dark:text-gray-300", "{format_sysky(cfg.reputation_stake)}" }
                             }
                             div { class: "p-4 rounded-xl bg-gray-100 dark:bg-gray-800 shadow",
                                 h3 { class: "font-semibold dark:text-white", "Conviction Lock Duration" }

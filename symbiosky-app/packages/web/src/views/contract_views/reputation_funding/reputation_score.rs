@@ -155,7 +155,24 @@ pub fn ReputationScore(props: ReputationScoreProps) -> Element {
                                         );
                                 }
                                 Ok(blockhash) => {
-                                    let mut tx = Transaction::new_with_payer(&[ix.clone()], Some(&score_finder));
+                                    let mut tx = Transaction::new_with_payer(
+
+                                        // ---------------------------------------------
+                                        // 🧪 1) SIMULATE BEFORE SENDING (shows Anchor errors!)
+                                        // ---------------------------------------------
+                                        &[ix.clone()],
+
+                                        // IMPORTANT: VersionedTransaction MUST have the same number of signatures as required by the message
+                                        // For simulation, we add fake signatures
+
+                                        // Construct simulation transaction
+
+                                        // Show each log in your debug console
+
+                                        // ❌ If simulation hit an Anchor error = DO NOT sign + DO NOT send
+
+                                        Some(&score_finder),
+                                    );
                                     tx.message.recent_blockhash = blockhash;
                                     let cluster = CLUSTER_STORAGE.read().active_cluster().cluster();
                                     let url = CLUSTER_STORAGE
@@ -163,24 +180,18 @@ pub fn ReputationScore(props: ReputationScoreProps) -> Element {
                                         .active_cluster()
                                         .endpoint()
                                         .to_string();
-
-
-                                    // ---------------------------------------------
-                                    // 🧪 1) SIMULATE BEFORE SENDING (shows Anchor errors!)
-                                    // ---------------------------------------------
                                     let rpc = SolanaRpcClient::new(&url);
-                                    let msg_sim = Message::new_with_blockhash(&[ix.clone()], Some(&score_finder), &blockhash);
+                                    let msg_sim = Message::new_with_blockhash(
+                                        &[ix.clone()],
+                                        Some(&score_finder),
+                                        &blockhash,
+                                    );
                                     let vmsg = VersionedMessage::Legacy(msg_sim);
-
-                                    // IMPORTANT: VersionedTransaction MUST have the same number of signatures as required by the message
-                                    // For simulation, we add fake signatures
-                                    let required_signatures = 1; // only payer signs
+                                    let required_signatures = 1;
                                     let fake_sigs = vec![
                                         solana_sdk::signature::Signature::default();
                                         required_signatures
                                     ];
-
-                                    // Construct simulation transaction
                                     let sim_vtx = VersionedTransaction {
                                         message: vmsg,
                                         signatures: fake_sigs,
@@ -189,37 +200,35 @@ pub fn ReputationScore(props: ReputationScoreProps) -> Element {
                                         Ok(sim_result) => {
                                             if let Some(logs) = sim_result.value.logs {
                                                 let mut found_anchor_error = false;
-
                                                 for log in logs {
-                                                    // Show each log in your debug console
                                                     info!("Sim Log: {}", log);
-
-                                                    if log.contains("AnchorError") || log.contains("custom program error") {
+                                                    if log.contains("AnchorError")
+                                                        || log.contains("custom program error")
+                                                    {
                                                         found_anchor_error = true;
-
-                                                        GLOBAL_MESSAGE.write().push_back(
-                                                            NotificationInfo::error(format!("Anchor Error: {}", log)),
-                                                        );
+                                                        GLOBAL_MESSAGE
+                                                            .write()
+                                                            .push_back(
+                                                                NotificationInfo::error(format!("Anchor Error: {}", log)),
+                                                            );
                                                     }
                                                 }
-
-                                                // ❌ If simulation hit an Anchor error = DO NOT sign + DO NOT send
                                                 if found_anchor_error {
                                                     return;
                                                 }
                                             }
                                         }
                                         Err(sim_err) => {
-                                            GLOBAL_MESSAGE.write().push_back(
-                                                NotificationInfo::error(format!(
-                                                    "Simulation Error: {:?}",
-                                                    sim_err
-                                                )),
-                                            );
+                                            GLOBAL_MESSAGE
+                                                .write()
+                                                .push_back(
+                                                    NotificationInfo::error(
+                                                        format!("Simulation Error: {:?}", sim_err),
+                                                    ),
+                                                );
                                             return;
                                         }
                                     }
-
                                     let tx_bytes = bincode::serialize(&tx).unwrap();
                                     let send_options = SendOptions::default();
                                     match WALLET_ADAPTER

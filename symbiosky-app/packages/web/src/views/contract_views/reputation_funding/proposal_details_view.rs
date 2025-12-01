@@ -9,7 +9,7 @@ use wasm_client_solana::SolanaRpcClient;
 
 declare_program!(symbiosky_contract);
 
-use symbiosky_contract::accounts::{AuthorState, Proposal};
+use symbiosky_contract::accounts::Proposal;
 
 #[derive(Props, PartialEq, Clone)]
 pub struct ProposalProps {
@@ -120,9 +120,11 @@ pub fn ProposalDetails(props: ProposalProps) -> Element {
 
         
 
+        
+        
                             div { class: "p-4 bg-gray-100 dark:bg-gray-800 rounded-xl shadow",
         
-
+        
                                 h3 { class: "font-semibold dark:text-white", "Author" }
                                 p { class: "break-all text-gray-700 dark:text-gray-300", "{p.author}" }
                             }
