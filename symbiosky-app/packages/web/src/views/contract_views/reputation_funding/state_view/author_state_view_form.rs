@@ -1,4 +1,4 @@
-use crate::views::contract_views::reputation_funding::author_state_view::AuthorStateView;
+use crate::views::contract_views::reputation_funding::state_view::author_state_view::AuthorStateView;
 use dioxus::prelude::*;
 
 #[component]

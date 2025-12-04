@@ -1,8 +1,8 @@
-use crate::views::contract_views::reputation_funding::proposal_details_view::ProposalDetails;
+use crate::views::contract_views::reputation_funding::state_view::score_view::ScoresDetails;
 use dioxus::prelude::*;
 
 #[component]
-pub fn ProposalDetailsViewForm() -> Element {
+pub fn ScoreStateViewForm() -> Element {
     // User-entered values
     let mut author_pubkey = use_signal(|| "".to_string());
     let mut proposal_id = use_signal(|| "".to_string());
@@ -12,7 +12,7 @@ pub fn ProposalDetailsViewForm() -> Element {
     let mut submitted_prop_id = use_signal(|| None as Option<u64>);
 
     rsx! {
-        div { class: "p-6 max-w-xl mx-auto space-y-6",
+        div { class: "p-6 w-full space-y-6",
 
             h2 { class: "text-2xl font-semibold dark:text-white", "Lookup Proposal" }
 
@@ -67,7 +67,7 @@ pub fn ProposalDetailsViewForm() -> Element {
             // ===========================
             if let (Some(a), Some(p)) = (submitted_author(), submitted_prop_id()) {
                 div { class: "mt-8",
-                    ProposalDetails { proposal_id: p, author_pubkey: a }
+                    ScoresDetails { proposal_id: p, author_pubkey: a }
                 }
             }
         }

@@ -1,8 +1,12 @@
 use crate::error::VotingError;
 use crate::shared::transfer_tokens;
 use crate::state::admin_config::Config;
-use crate::state::reputation_proposal_state::{AuthorState, Proposal};
-use crate::{SEED_CONFIG_ACCOUNT, SEED_MINT_ACCOUNT};
+use crate::state::reputation_proposal_state::{
+    AuthorState, Proposal, ProposalCounter, ProposalRegistryEntry,
+};
+use crate::{
+    SEED_CONFIG_ACCOUNT, SEED_GLOBAL_COUNTER, SEED_MINT_ACCOUNT, SEED_PROPOSAL_REGISTRY_ENTRY,
+};
 use anchor_lang::prelude::*;
 use anchor_spl::{
     associated_token::AssociatedToken,
@@ -48,6 +52,9 @@ pub fn initialize_proposal_handler(
         bump: ctx.bumps.proposal,
     };
 
+    let global_id = ctx.accounts.proposal_counter.count;
+    ctx.accounts.proposal_counter.count += 1;
+
     let proposal_id = author_state
         .proposal_id
         .checked_add(1)
@@ -61,12 +68,28 @@ pub fn initialize_proposal_handler(
             final_score: None,
             score_updated_at: None,
         };
+
+        *ctx.accounts.registry_entry = ProposalRegistryEntry {
+            proposal_address: ctx.accounts.proposal.key(),
+            author: ctx.accounts.author.key(),
+            local_proposal_id: 0,
+            global_proposal_id: global_id,
+            created_at: clock.unix_timestamp,
+        };
     } else {
         author_state.proposal_id = proposal_id;
 
         // Update timestamps
         author_state.author = ctx.accounts.author.key();
         author_state.latest_proposal_submit_time = Some(clock.unix_timestamp);
+
+        *ctx.accounts.registry_entry = ProposalRegistryEntry {
+            proposal_address: ctx.accounts.proposal.key(),
+            author: ctx.accounts.author.key(),
+            local_proposal_id: proposal_id,
+            global_proposal_id: global_id,
+            created_at: clock.unix_timestamp,
+        };
     }
 
     Ok(())
@@ -130,6 +153,27 @@ pub struct InitializeProposal<'info> {
         bump
     )]
     pub proposal: Account<'info, Proposal>,
+    #[account(
+        init_if_needed,
+        payer = author,
+        space = 8 + ProposalCounter::INIT_SPACE,
+        seeds = [SEED_GLOBAL_COUNTER],
+        bump,
+       )]
+    pub proposal_counter: Account<'info, ProposalCounter>,
+
+    // ✅ New registry entry (one per proposal)
+    #[account(
+           init,
+           payer = author,
+           space = 8 + ProposalRegistryEntry::INIT_SPACE,
+           seeds = [
+               SEED_PROPOSAL_REGISTRY_ENTRY,
+               proposal_counter.count.to_le_bytes().as_ref()
+           ],
+           bump
+       )]
+    pub registry_entry: Account<'info, ProposalRegistryEntry>,
 
     pub token_program: Interface<'info, TokenInterface>,
     pub system_program: Program<'info, System>,

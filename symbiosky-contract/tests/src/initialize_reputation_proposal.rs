@@ -2,7 +2,8 @@ use partial_idl_parser::AnchorIdlPartialData;
 use partial_idl_parser::{get_idl, idl_custom_path};
 use symbiosky_contract::state::reputation_proposal_state::{AuthorState, Proposal};
 use symbiosky_contract::{
-    INITIAL_SUPPLY, MINT_DECIMALS, REPUTATION_STAKE, SEED_CONFIG_ACCOUNT, SEED_MINT_ACCOUNT,
+    INITIAL_SUPPLY, MINT_DECIMALS, REPUTATION_STAKE, SEED_CONFIG_ACCOUNT, SEED_GLOBAL_COUNTER,
+    SEED_MINT_ACCOUNT, SEED_PROPOSAL_REGISTRY_ENTRY,
 };
 
 use std::env;
@@ -177,12 +178,21 @@ fn test_initialize_proposal_handler() {
     // --- 4️⃣ Derive author_state + proposal PDAs ---
     let (author_state_pda, _bump_state) =
         Pubkey::find_program_address(&[b"author_state", author.pubkey().as_ref()], &program_id);
+
     let (proposal_pda, _bump_proposal) = Pubkey::find_program_address(
         &[
             b"proposal",
             author.pubkey().as_ref(),
             &0u64.to_le_bytes(), // matches program's author_state.proposal_id.to_le_bytes()
         ],
+        &program_id,
+    );
+
+    let (global_counter_pda, _bump_global_counter) =
+        Pubkey::find_program_address(&[SEED_GLOBAL_COUNTER], &program_id);
+
+    let (proposal_registry_entry_pda, _bump_proposal_registry_entry) = Pubkey::find_program_address(
+        &[SEED_PROPOSAL_REGISTRY_ENTRY, &0u64.to_le_bytes()],
         &program_id,
     );
 
@@ -201,13 +211,15 @@ fn test_initialize_proposal_handler() {
 
     // --- 6️⃣ Build account metas in Anchor order ---
     let accounts = vec![
-        AccountMeta::new(author.pubkey(), true),   // author signer
-        AccountMeta::new(config_pda, false),       // config
-        AccountMeta::new(author_ata, false),       // author_token_account
-        AccountMeta::new(proposal_vault, false),   // proposal_vault
-        AccountMeta::new(mint_pda, false),         // mint_account
-        AccountMeta::new(author_state_pda, false), // author_state
-        AccountMeta::new(proposal_pda, false),     // proposal
+        AccountMeta::new(author.pubkey(), true),     // author signer
+        AccountMeta::new(config_pda, false),         // config
+        AccountMeta::new(author_ata, false),         // author_token_account
+        AccountMeta::new(proposal_vault, false),     // proposal_vault
+        AccountMeta::new(mint_pda, false),           // mint_account
+        AccountMeta::new(author_state_pda, false),   // author_state
+        AccountMeta::new(proposal_pda, false),       // proposal
+        AccountMeta::new(global_counter_pda, false), // global_counter
+        AccountMeta::new(proposal_registry_entry_pda, false), // proposal_registry_entry
         AccountMeta::new_readonly(TOKEN_PROGRAM_ID, false), // token_program
         AccountMeta::new_readonly(system_program::id(), false), // system_program
         AccountMeta::new_readonly(spl_associated_token_account::id(), false),

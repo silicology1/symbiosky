@@ -24,3 +24,19 @@ pub struct AuthorState {
     pub final_score: Option<u64>,
     pub score_updated_at: Option<i64>,
 }
+
+#[account]
+#[derive(InitSpace)]
+pub struct ProposalRegistryEntry {
+    pub proposal_address: Pubkey,
+    pub author: Pubkey,
+    pub local_proposal_id: u64,  // author-scoped ID
+    pub global_proposal_id: u64, // global sequential ID
+    pub created_at: i64,
+}
+
+#[account]
+#[derive(InitSpace)]
+pub struct ProposalCounter {
+    pub count: u64,
+}

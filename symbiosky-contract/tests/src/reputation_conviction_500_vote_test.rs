@@ -5,7 +5,8 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use symbiosky_contract::state::reputation_voting_state::Scores;
 use symbiosky_contract::{
-    INITIAL_SUPPLY, MINT_DECIMALS, REPUTATION_STAKE, SEED_CONFIG_ACCOUNT, SEED_MINT_ACCOUNT,
+    INITIAL_SUPPLY, MINT_DECIMALS, REPUTATION_STAKE, SEED_CONFIG_ACCOUNT, SEED_GLOBAL_COUNTER,
+    SEED_MINT_ACCOUNT, SEED_PROPOSAL_REGISTRY_ENTRY,
 };
 
 use borsh::{BorshDeserialize, BorshSerialize};
@@ -154,6 +155,13 @@ fn test_500_conviction_votes() {
         ],
         &program_id,
     );
+    let (global_counter_pda, _bump_global_counter) =
+        Pubkey::find_program_address(&[SEED_GLOBAL_COUNTER], &program_id);
+
+    let (proposal_registry_entry_pda, _bump_proposal_registry_entry) = Pubkey::find_program_address(
+        &[SEED_PROPOSAL_REGISTRY_ENTRY, &0u64.to_le_bytes()],
+        &program_id,
+    );
 
     let proposal_vault = get_associated_token_address(&proposal_pda, &mint_pda);
 
@@ -165,6 +173,8 @@ fn test_500_conviction_votes() {
         AccountMeta::new(mint_pda, false),
         AccountMeta::new(author_state_pda, false),
         AccountMeta::new(proposal_pda, false),
+        AccountMeta::new(global_counter_pda, false), // global_counter
+        AccountMeta::new(proposal_registry_entry_pda, false), // proposal_registry_entry
         AccountMeta::new_readonly(TOKEN_PROGRAM_ID, false),
         AccountMeta::new_readonly(system_program::id(), false),
         AccountMeta::new_readonly(spl_associated_token_account::id(), false),

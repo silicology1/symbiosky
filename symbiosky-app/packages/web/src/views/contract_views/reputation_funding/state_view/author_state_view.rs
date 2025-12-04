@@ -110,7 +110,7 @@ pub fn AuthorStateView(props: AuthorStateProps) -> Element {
                         div { class: "grid grid-cols-1 gap-4",
 
                         // Author pubkey card
-        
+
 
                             // Proposal id card
                             div { class: "p-4 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl shadow-sm",
@@ -123,12 +123,12 @@ pub fn AuthorStateView(props: AuthorStateProps) -> Element {
                                 h3 { class: "text-sm font-medium text-gray-700 dark:text-gray-200", "Author" }
                                 p { class: "mt-1 text-sm break-all text-gray-900 dark:text-gray-100", "{a.author}" }
                             }
-        
+
                             div { class: "p-4 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl shadow-sm",
                                 h3 { class: "text-sm font-medium text-gray-700 dark:text-gray-200", "Proposal ID" }
                                 p { class: "mt-1 text-sm text-gray-900 dark:text-gray-100", "{a.proposal_id}" }
                             }
-        
+
                             div { class: "p-4 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl shadow-sm",
                                 h3 { class: "text-sm font-medium text-gray-700 dark:text-gray-200",
                                     "Latest Proposal Submit Time"
@@ -145,15 +145,15 @@ pub fn AuthorStateView(props: AuthorStateProps) -> Element {
                                     "{ a.final_score.map(|v| v.to_string()).unwrap_or_else(|| \"Not Set\".to_string()) }"
                                 }
                             }
-        
+
                             div { class: "p-4 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl shadow-sm",
                                 h3 { class: "text-sm font-medium text-gray-700 dark:text-gray-200", "Score Updated At" }
                                 p { class: "mt-1 text-sm text-gray-900 dark:text-gray-100",
                                     "{ a.score_updated_at.map(|t| t.to_string()).unwrap_or_else(|| \"Not Set\".to_string()) }"
                                 }
                             }
-        
-        
+
+
                         }
                     },
                     Err(err) => rsx! {
